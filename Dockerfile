@@ -11,7 +11,11 @@ RUN npm ci --omit=dev && npm cache clean --force
 FROM node:22-alpine
 ENV NODE_ENV=production PORT=3000
 WORKDIR /app
+# Versions minimales corrigées selon le rapport Hyperfluid.
 RUN apk upgrade --no-cache \
+ && apk add --no-cache \
+      'libcrypto3>=3.5.10-r0' 'libssl3>=3.5.10-r0' \
+      'busybox>=1.37.0-r32' 'busybox-binsh>=1.37.0-r32' 'ssl_client>=1.37.0-r32' \
  && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx \
            /opt/yarn-* /usr/local/bin/yarn /usr/local/bin/yarnpkg
 COPY --from=deps /app/backend/node_modules ./backend/node_modules
