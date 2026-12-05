@@ -61,7 +61,7 @@
             <p>Aplicações com nota A ou B, 20 por página:</p>
             <pre class="code"><code>curl "https://api.trusti-score.eu/api/v1/apps?grade=A,B&amp;per_page=20"</code></pre>
             <p>A avaliação detalhada de uma aplicação:</p>
-            <pre class="code"><code>curl "https://api.trusti-score.eu/api/v1/apps/signal/assessment?lang=en"</code></pre>
+            <pre class="code"><code>curl "https://api.trusti-score.eu/api/v1/apps/1769540367871/assessment?lang=en"</code></pre>
         </section>
 
         <section>
@@ -86,22 +86,36 @@
         <section>
             <h2>Exemplo de resposta</h2>
             <p>Cada resposta contém os dados (<code>data</code>) e a licença a respeitar (<code>meta</code>):</p>
+            <p>Excerto da resposta à pesquisa por Signal (campos selecionados):</p>
+            <pre class="code"><code>curl "https://api.trusti-score.eu/api/v1/apps?q=Signal"</code></pre>
             <pre class="code"><code>{
   &quot;data&quot;: [
     {
-      &quot;id&quot;: &quot;signal&quot;,
-      &quot;name&quot;: &quot;Signal&quot;,
-      &quot;grade&quot;: &quot;A&quot;,
+      &quot;id&quot;: &quot;1769540367871&quot;,
+      &quot;name&quot;: &quot;Signal Private Messenger&quot;,
+      &quot;grade&quot;: &quot;C&quot;,
       &quot;category&quot;: &quot;Messagerie&quot;,
       &quot;isOpenSource&quot;: true,
-      &quot;assessment&quot;: { &quot;score&quot;: 82, &quot;assessedAt&quot;: &quot;2026-11-01&quot; },
-      &quot;trustiUrl&quot;: &quot;https://app.trusti-score.eu/?app=signal&quot;
+      &quot;assessment&quot;: {
+        &quot;score&quot;: 46,
+        &quot;provisional&quot;: false,
+        &quot;assessedAt&quot;: &quot;2026-11-26&quot;
+      },
+      &quot;trustiUrl&quot;: &quot;https://app.trusti-score.eu/?app=1769540367871&quot;
     }
   ],
   &quot;meta&quot;: {
+    &quot;apiVersion&quot;: &quot;1.0.0&quot;,
     &quot;license&quot;: &quot;CC-BY-4.0&quot;,
+    &quot;licenseUrl&quot;: &quot;https://creativecommons.org/licenses/by/4.0/deed.fr&quot;,
     &quot;attribution&quot;: &quot;Source : TrustiScore (https://trusti-score.eu)&quot;,
-    &quot;pagination&quot;: { &quot;page&quot;: 1, &quot;perPage&quot;: 20, &quot;total&quot;: 205 }
+    &quot;pagination&quot;: {
+      &quot;page&quot;: 1,
+      &quot;perPage&quot;: 50,
+      &quot;total&quot;: 1,
+      &quot;totalPages&quot;: 1
+    },
+    &quot;lang&quot;: &quot;fr&quot;
   }
 }</code></pre>
         </section>
