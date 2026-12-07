@@ -50,3 +50,9 @@ cp .env.example .env   # renseigner DATABASE_URL
 npm install
 npm start              # http://localhost:3001
 ```
+
+## Filtrage géographique sur Hyperfluid
+
+L’image active le filtrage des pages web pour les adresses IP de Chine (CN), de Hong Kong (HK) et de Singapour (SG). Pour le désactiver, définissez `GEO_BLOCK_COUNTRIES=off` dans les variables du conteneur Hyperfluid et appliquez la configuration. Pour le réactiver, définissez `GEO_BLOCK_COUNTRIES=CN,HK,SG`. Les routes API et les sondes de santé restent accessibles.
+
+Le filtrage local utilise les données GeoLite2 de MaxMind, disponibles sur <https://www.maxmind.com/>.
