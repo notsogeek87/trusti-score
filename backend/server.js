@@ -1,4 +1,5 @@
 import express from 'express';
+import { createGeoBlock } from './geo-block.js';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import pg from 'pg';
@@ -42,6 +43,7 @@ const pool = new pg.Pool({
 
 // Derrière le proxy d'entrée (Hyperfluid) : IP et protocole réels du visiteur.
 app.set('trust proxy', 1);
+app.use(createGeoBlock(['trusti-score.eu', 'www.trusti-score.eu']));
 app.disable('x-powered-by');
 
 // Anciennes adresses : renvoyées vers l'adresse officielle, chemin et paramètres conservés.
