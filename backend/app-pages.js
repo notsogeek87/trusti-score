@@ -654,10 +654,7 @@ export function mountAppPages(app, publicDir) {
             return next();
         }
         void data();
-        const apps = Array.from(store.apps.fr, ([id, app]) => ({
-            id, grade: app.grade,
-            provisional: app.assessmentDetail?.provisional ?? app.assessment?.provisional ?? null,
-        }));
+        const apps = Array.from(store.apps.fr, ([id, app]) => ({ id, grade: app.grade }));
         res.set('Cache-Control', `public, max-age=${PAGE_MAX_AGE}`).json({ source: 'catalogue', apps });
     });
     const labels = criteriaLabels(publicDir);

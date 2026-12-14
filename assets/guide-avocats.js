@@ -23,22 +23,17 @@ async function refreshGrades() {
       const entry = grades.get(id(link));
       const grade = entry?.grade;
       const group = grade === 'A' ? 0 : grade === 'B' ? 1 : 2;
-      groups[group].entries.push({link, grade: /^[A-E]$/.test(grade) ? grade : null, provisional: entry?.provisional});
+      groups[group].entries.push({link, grade: /^[A-E]$/.test(grade) ? grade : null});
     }
     const missing = [];
     const result = document.createDocumentFragment();
     for (const {title, tip, entries} of groups) {
       const ranked = entries.filter(entry => entry.grade);
       if (ranked.length) result.append(title, tip);
-      for (const {link, grade, provisional} of entries) {
+      for (const {link, grade} of entries) {
         const badge = link.querySelector('.grade');
         badge.dataset.grade = grade || '';
         badge.textContent = grade || '–';
-        const status = link.querySelector('.grade-status');
-        if (status) {
-          status.textContent = grade && provisional === true ? 'Note provisoire' : grade && provisional !== false ? 'Statut non confirmé' : '';
-          status.hidden = !status.textContent;
-        }
         if (!grade) missing.push(link);
       }
       ranked.sort((a,b) => a.grade.localeCompare(b.grade) ||

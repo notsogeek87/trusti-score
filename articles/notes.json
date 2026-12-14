@@ -4,33 +4,27 @@
   "apps": [
     {
       "id": "tutanota",
-      "grade": "A",
-      "provisional": true
+      "grade": "A"
     },
     {
       "id": "1769804133553",
-      "grade": "B",
-      "provisional": true
+      "grade": "B"
     },
     {
       "id": "mailo",
-      "grade": "B",
-      "provisional": true
+      "grade": "B"
     },
     {
       "id": "1769541460710",
-      "grade": "B",
-      "provisional": true
+      "grade": "B"
     },
     {
       "id": "1769803097037",
-      "grade": "D",
-      "provisional": false
+      "grade": "D"
     },
     {
       "id": "outlook",
-      "grade": "D",
-      "provisional": true
+      "grade": "D"
     }
   ]
 }

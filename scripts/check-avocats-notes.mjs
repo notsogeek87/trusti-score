@@ -6,14 +6,15 @@ import { mountAppPages } from '../backend/app-pages.js';
 
 const root = new URL('../', import.meta.url);
 const html = await fs.readFile(new URL('articles/messagerie-securisee-avocats.html', root), 'utf8');
-const selector = /\?app=([^"]+)"><span class="grade" data-grade="([A-E])">\2<\/span><span class="app-name">[^<]+<\/span><small class="grade-status"( hidden)?>(Note provisoire)?<\/small>/g;
-const displayed = [...html.matchAll(selector)].map(([, id, grade, hidden]) => ({
-  id, grade, provisional: !hidden,
+const selector = /\?app=([^"]+)"><span class="grade" data-grade="([A-E])">\2<\/span><span class="app-name">[^<]+<\/span>/g;
+const displayed = [...html.matchAll(selector)].map(([, id, grade]) => ({
+  id, grade,
 }));
 const snapshot = JSON.parse(await fs.readFile(new URL('articles/notes.json', root), 'utf8'));
 assert.equal(snapshot.source, 'snapshot');
 assert.match(snapshot.asOf, /^\d{4}-\d{2}-\d{2}$/);
 assert.equal(displayed.length, 6);
+assert.doesNotMatch(html, /note provisoire/i);
 assert.equal(new Set(displayed.map(({ id }) => id)).size, displayed.length);
 assert.deepEqual(snapshot.apps, displayed);
 
@@ -44,8 +45,8 @@ complete({ ok: true, json: async () => ({ data: [
 ] }) });
 await new Promise(setImmediate);
 assert.deepEqual(read().body, { source: 'catalogue', apps: [
-  { id: 'mailo', grade: 'B', provisional: true },
-  { id: 'gmail', grade: 'D', provisional: false },
-  { id: 'example', grade: 'C', provisional: null },
+  { id: 'mailo', grade: 'B' },
+  { id: 'gmail', grade: 'D' },
+  { id: 'example', grade: 'C' },
 ] });
 console.log('✓ Notes de l’article : instantané cohérent, repli à froid et catalogue chargé.');
