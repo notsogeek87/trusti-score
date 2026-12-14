@@ -1,10 +1,17 @@
-// Ne partager que l’URL éditoriale, sans paramètres ni réponses au diagnostic.
+// Utiliser les textes éditoriaux et le lien canonique, sans données du diagnostic.
 (() => {
   const article = document.querySelector('main article');
   const url = document.querySelector('link[rel="canonical"]')?.href;
   if (!article || !url) return;
-  const title = article.querySelector('h1')?.textContent.trim() || document.title;
-  const message = title + '\n' + url;
+  const title = article.dataset.shareTitle || article.querySelector('h1')?.textContent.trim() || document.title;
+  const intro = article.dataset.shareIntro || document.querySelector('meta[name="description"]')?.content.trim();
+  const text = [title, intro].filter(Boolean).join('\n\n');
+  const message = text + '\n\n👉 ' + url;
+
+  // Réserver de la place pour le lien raccourci par X et les caractères larges.
+  const short = [title, article.dataset.shareShort || intro].filter(Boolean).join('\n\n');
+  const chars = Array.from(short);
+  const xText = chars.length > 240 ? chars.slice(0, 239).join('').replace(/\s+\S*$/, '') + '…' : short;
   const bar = document.createElement('nav');
   bar.className = 'article-share';
   bar.setAttribute('aria-label', 'Partager cet article');
@@ -16,7 +23,7 @@
     ['LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/', {url}],
     ['WhatsApp', 'https://wa.me/', {text: message}],
     ['Facebook', 'https://www.facebook.com/sharer/sharer.php', {u: url}],
-    ['X', 'https://twitter.com/intent/tweet', {text: title, url}]
+    ['X', 'https://twitter.com/intent/tweet', {text: xText + '\n', url}]
   ]) {
     const link = document.createElement('a');
     link.href = endpoint + '?' + new URLSearchParams(params);
@@ -35,18 +42,19 @@
 
   const copy = document.createElement('button');
   copy.type = 'button';
-  copy.textContent = 'Copier le titre et le lien';
+  copy.textContent = 'Copier le texte pour LinkedIn';
   const status = document.createElement('span');
   status.setAttribute('role', 'status');
   copy.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(message);
-      status.textContent = 'Titre et lien copiés';
+      status.textContent = 'Texte copié. Ouvrez LinkedIn et collez-le dans votre publication.';
     } catch {
       const field = document.createElement('textarea');
       field.readOnly = true;
+      field.rows = 10;
       field.value = message;
-      field.setAttribute('aria-label', 'Titre et lien à copier manuellement');
+      field.setAttribute('aria-label', 'Texte à copier manuellement');
       status.replaceChildren(field);
       field.select();
     }
