@@ -1,0 +1,36 @@
+{
+  "source": "snapshot",
+  "asOf": "2026-12-14",
+  "apps": [
+    {
+      "id": "tutanota",
+      "grade": "A",
+      "provisional": true
+    },
+    {
+      "id": "1769804133553",
+      "grade": "B",
+      "provisional": true
+    },
+    {
+      "id": "mailo",
+      "grade": "B",
+      "provisional": true
+    },
+    {
+      "id": "1769541460710",
+      "grade": "B",
+      "provisional": true
+    },
+    {
+      "id": "1769803097037",
+      "grade": "D",
+      "provisional": false
+    },
+    {
+      "id": "outlook",
+      "grade": "D",
+      "provisional": true
+    }
+  ]
+}

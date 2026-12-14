@@ -643,12 +643,22 @@ ${apps.map((a) => entry(`applications/${s.slugs.byId.get(String(a.id))}`, day(la
  * tant que index.html est en noindex, les fiches le sont aussi.
  */
 export function mountAppPages(app, publicDir) {
-    // Les guides réutilisent les notes des fiches sans consommer d'export supplémentaire.
-    app.get('/articles/notes.json', async (_req, res) => {
-        const catalogue = await data();
-        if (!catalogue) return res.sendStatus(503);
-        const apps = Array.from(catalogue.apps.fr, ([id, app]) => ({ id, grade: app.grade }));
-        res.set('Cache-Control', `public, max-age=${PAGE_MAX_AGE}`).json({ apps });
+    // Les guides ne bloquent pas sur l’API au démarrage ou pendant une panne.
+    // Sans cache, Express sert l’instantané daté embarqué dans le site.
+    app.get('/articles/notes.json', (_req, res, next) => {
+        if (!store) {
+            // Le chargement initial est lancé ci-dessous. En cas d’échec, limiter
+            // les reprises déclenchées par l’article à une toutes les cinq minutes.
+            if (Date.now() - lastFullLoad >= POLL_EVERY) void data();
+            res.set('Cache-Control', 'public, max-age=60');
+            return next();
+        }
+        void data();
+        const apps = Array.from(store.apps.fr, ([id, app]) => ({
+            id, grade: app.grade,
+            provisional: app.assessmentDetail?.provisional ?? app.assessment?.provisional ?? null,
+        }));
+        res.set('Cache-Control', `public, max-age=${PAGE_MAX_AGE}`).json({ source: 'catalogue', apps });
     });
     const labels = criteriaLabels(publicDir);
     const robots = () => {

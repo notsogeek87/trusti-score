@@ -32,6 +32,9 @@ jobs:
       - name: Vérifier les traductions (EN, DE)
         run: node scripts/check-i18n.mjs
 
+      - name: Vérifier les notes de l’article avocats
+        run: node scripts/check-avocats-notes.mjs
+
       - name: Version
         run: |
           echo "VERSION=1.0.${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"

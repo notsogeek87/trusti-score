@@ -119,3 +119,16 @@ Une page par application notée, dans les 3 langues, générée par le serveur d
 
 - Pages « Alternatives européennes à <app> » pour les apps notées D ou E (requêtes très cherchées).
 - Pages par catégorie (« Messageries », « E-mail »…) une fois les catégories traduites dans l'API.
+
+### Notes affichées dans les guides
+
+`GET /articles/notes.json` réutilise le catalogue des fiches quand il est chargé
+(`source: "catalogue"`, cache de cinq minutes). L’état `provisional` peut être
+`true`, `false` ou `null` lorsqu’il n’est pas communiqué par le catalogue.
+À froid ou sans catalogue, la même URL sert l’instantané daté embarqué
+(`source: "snapshot"`, cache court), sans attendre l’API publique. Le guide affiche
+alors ses notes de secours datées, sans les présenter comme actualisées.
+
+Si l’instantané éditorial change, mettre à jour ensemble `articles/notes.json` et
+les notes et statuts dans `articles/messagerie-securisee-avocats.html`, puis lancer
+`node scripts/check-avocats-notes.mjs`.
