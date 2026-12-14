@@ -211,6 +211,7 @@ const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 if (fs.existsSync(PUBLIC_DIR)) {
     // Fiches des applications notées (/applications, /en/applications, /de/applications).
     mountAppPages(app, PUBLIC_DIR);
+    app.get('/articles', (_req, res) => res.sendFile(path.join(PUBLIC_DIR, 'articles', 'index.html')));
     app.use(express.static(PUBLIC_DIR, { extensions: ['html'], maxAge: '1h' }));
 
     // Vraie page 404 (code HTTP 404, noindex) au lieu de la page brute d'Express.

@@ -552,5 +552,6 @@
  ". Import it into Postman, Insomnia or a client generator.": ". Impórtala en Postman, Insomnia o un generador de clientes.",
  "Stability commitment: in version 1, no field is removed or renamed. New fields may appear.": "Compromiso de estabilidad: en la versión 1 no se elimina ni se renombra ningún campo. Pueden aparecer campos nuevos.",
  "A question, an idea, a bug?": "¿Una pregunta, una idea, un error?",
- "Let's talk on Matrix": "Hablemos en Matrix"
+ "Let's talk on Matrix": "Hablemos en Matrix",
+  "News and guides (FR)": "Noticias y guías (FR)"
 }

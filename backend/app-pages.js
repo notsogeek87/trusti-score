@@ -643,6 +643,13 @@ ${apps.map((a) => entry(`applications/${s.slugs.byId.get(String(a.id))}`, day(la
  * tant que index.html est en noindex, les fiches le sont aussi.
  */
 export function mountAppPages(app, publicDir) {
+    // Les guides réutilisent les notes des fiches sans consommer d'export supplémentaire.
+    app.get('/articles/notes.json', async (_req, res) => {
+        const catalogue = await data();
+        if (!catalogue) return res.sendStatus(503);
+        const apps = Array.from(catalogue.apps.fr, ([id, app]) => ({ id, grade: app.grade }));
+        res.set('Cache-Control', `public, max-age=${PAGE_MAX_AGE}`).json({ apps });
+    });
     const labels = criteriaLabels(publicDir);
     const robots = () => {
         try { return /<meta name="robots" content="[^"]*noindex/.test(fs.readFileSync(path.join(publicDir, 'index.html'), 'utf8')) ? 'noindex, nofollow' : 'index, follow'; } catch { return 'noindex, nofollow'; }

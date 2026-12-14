@@ -601,4 +601,6 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://trusti-score.eu/pt/confidentialite"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://trusti-score.eu/confidentialite"/>
   </url>
+  <url><loc>https://trusti-score.eu/articles</loc></url>
+  <url><loc>https://trusti-score.eu/articles/messagerie-securisee-avocats</loc></url>
 </urlset>
