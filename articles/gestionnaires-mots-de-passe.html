@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quel gestionnaire de mots de passe choisir ? | Trusti</title>
+<title>Pourquoi faut-il un gestionnaire de mots de passe ? | Trusti</title>
 <style>
 body{margin:auto;max-width:720px;padding:4vw 6vw 6rem;color:#172d39;background:#fafbf8;font:18px/1.6 system-ui}a,small,header{color:#006654}header{font-weight:800;border-bottom:1px solid #bdd4ca;padding-bottom:1rem;margin-bottom:3rem}h1,h2{line-height:1.13;letter-spacing:-.035em}h1{font-size:clamp(2rem,5vw,3.2rem);margin:.4em 0}h2{margin-top:1.7em}aside{background:#e2f3ea;padding:1.3em;border-radius:16px;margin-top:2rem}aside h2{margin:0}label{display:block;margin:1em 0;cursor:pointer}input{accent-color:#006654;width:18px;height:18px}footer{font-size:.9em}li{margin:1em 0}
 .grade{display:inline-block;width:2em;text-align:center;border-radius:.4em;font-weight:800;background:#106448;color:white}.grade[data-grade=B]{background:#bade78;color:#162d20}.grade[data-grade=C]{background:#ffdf68;color:#372700}
@@ -55,18 +55,26 @@ figcaption strong{display:block;font: bold 1.4em Georgia,serif;margin:.3em auto}
 
   .article-share button{grid-column:auto;padding-inline:20px}
 .article-share{display:none}
+#quiz fieldset{margin:1em 0 0;padding:0;border:0;min-width:0}
+#quiz legend{font-weight:700;padding:0}
+#quiz label{display:flex;align-items:baseline;gap:.55em;margin:.55em 0;line-height:1.4}
+#quiz input{flex:none;margin:0;transform:translateY(.16em)}
+#result:not(:empty){border-top:1px solid #94bfad;margin-top:1em;padding-top:1em}
+#result p{margin:.65em 0}
 </style>
-<meta name="description" content="Que risque votre messagerie après une fuite de mot de passe ? Comparez six gestionnaires et vérifiez comment retrouver votre coffre si vous perdez votre téléphone.">
+<meta name="description" content="Comment utiliser un mot de passe différent sur chaque site sans devoir tous les retenir ? Comparez six gestionnaires et faites le point sur vos habitudes.">
 <link rel="canonical" href="https://trusti-score.eu/articles/gestionnaires-mots-de-passe">
 <link rel="icon" href="/assets/logo.png">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Quel gestionnaire de mots de passe choisir ?">
+<meta property="og:title" content="Pourquoi faut-il un gestionnaire de mots de passe ?">
 <meta property="og:url" content="https://trusti-score.eu/articles/gestionnaires-mots-de-passe">
-<meta property="og:description" content="Que risque votre messagerie après une fuite de mot de passe ? Comparez six gestionnaires et vérifiez comment retrouver votre coffre si vous perdez votre téléphone.">
+<meta property="og:description" content="Comment utiliser un mot de passe différent sur chaque site sans devoir tous les retenir ? Comparez six gestionnaires et faites le point sur vos habitudes.">
 </head><body>
 <header>Trusti &nbsp; / &nbsp; <a href="/articles">Actualités &amp; Guides</a></header>
 <main><article><small>Vie privée · Guide pratique · 16 décembre 2026</small>
-<h1>Quel gestionnaire de mots de passe choisir ?</h1>
+<h1>Pourquoi faut-il un gestionnaire de mots de passe ?</h1>
+<p>Comment retenir un mot de passe différent pour chaque site ? <strong>Un gestionnaire de mots de passe le fait pour vous.</strong> Il crée un mot de passe unique à chaque inscription, le garde dans un coffre chiffré et peut le remplir à votre prochaine connexion.</p>
+<p>Si une boutique se fait pirater, le mot de passe volé ne fonctionne alors que sur cette boutique. Voici ce que ça change pour votre messagerie.</p>
 <figure>
 <figcaption><span class="scene" aria-hidden="true"></span><strong>Une boutique en ligne se fait pirater</strong>Votre adresse e-mail et votre mot de passe ont fuité. Que risque votre messagerie ?</figcaption>
 <svg class="fork" aria-hidden="true" viewBox="0 0 300 44" preserveAspectRatio="none"><path d="M150 0V18 M1 42V18H299V42" stroke="#799e91" fill="none" vector-effect="non-scaling-stroke"/></svg>
@@ -91,17 +99,37 @@ figcaption strong{display:block;font: bold 1.4em Georgia,serif;margin:.3em auto}
 <h2>Une bonne note garantit-elle la sécurité ?</h2>
 <p>Non. La lettre mesure la souveraineté numérique. Le chiffrement rend vos mots de passe illisibles sans la clé. Quand votre téléphone reçoit une mise à jour du coffre, il doit aussi vérifier que personne ne l’a modifiée en chemin.</p>
 <p>En laboratoire, <a href="https://www.usenix.org/conference/usenixsecurity26/presentation/scarlata">des chercheurs de l’ETH Zurich</a> ont simulé un serveur compromis et montré en 2026 comment il pouvait tromper certaines versions de Bitwarden, LastPass et Dashlane. Ces tests ne prouvent aucune fuite chez des clients.</p>
-<aside><h2>Si je perds mon téléphone demain…</h2>
-<p>Pourrai-je encore ouvrir mon coffre ?</p>
-<label><input type="checkbox"> Je connais ma phrase de passe principale.</label>
-<label><input type="checkbox"> Mes codes de secours, si j’en ai, sont en lieu sûr hors du coffre.</label>
-<label><input type="checkbox"> J’ai testé l’accès sur un autre appareil ou ouvert ma sauvegarde.</label>
-<strong id="result" aria-live="polite">Cochez chaque point vérifié.</strong></aside></article></main>
+<aside id="quiz"><h2>Et vous, comment gérez-vous vos mots de passe ?</h2>
+<p>Choisissez votre habitude principale, puis cochez tous les endroits où vous gardez vos mots de passe. Vos choix restent sur cette page.</p>
+<fieldset><legend>Quels mots de passe utilisez-vous ?</legend>
+<label><input type="radio" name="usage" data-tip="Commencez par votre messagerie. Donnez-lui un mot de passe unique, puis changez celui des autres comptes où vous le réutilisez.">Le même pour plusieurs comptes, voire pour tous.</label>
+<label><input type="radio" name="usage" data-tip="Changer un chiffre ou ajouter le nom du site laisse un modèle facile à deviner. Laissez le gestionnaire créer chaque mot de passe au hasard.">Une même base avec quelques variantes.</label>
+<label><input type="radio" name="usage" data-tip="Vous limitez déjà les conséquences d’une fuite. Gardez cette habitude pour chaque nouveau compte.">Un mot de passe différent pour chaque compte.</label>
+</fieldset>
+<fieldset><legend>Où les gardez-vous ?</legend>
+<label><input type="checkbox" data-tip="Rangez le carnet en lieu sûr. Si vous passez à un gestionnaire, vérifiez que chaque identifiant fonctionne avant de supprimer la copie papier.">Dans un carnet.</label>
+<label><input type="checkbox" data-tip="Une note ou une capture peut se retrouver dans vos sauvegardes. Transférez vos identifiants dans un coffre chiffré, puis supprimez les copies après vérification.">Dans les notes ou les photos de mon téléphone.</label>
+<label><input type="checkbox" data-tip="Vous utilisez déjà un gestionnaire. Vérifiez le verrouillage de votre appareil et comment retrouver vos mots de passe si vous le perdez.">Dans le gestionnaire intégré au téléphone ou au navigateur.</label>
+<label><input type="checkbox" data-tip="Vérifiez que vous pouvez rouvrir votre coffre sur un autre appareil ou restaurer une sauvegarde. Gardez vos codes de secours hors du coffre.">Dans une application dédiée, comme Proton Pass ou KeePass.</label>
+<label><input type="checkbox" data-tip="Un gestionnaire peut retenir les mots de passe de vos sites. Vous pouvez alors vous concentrer sur une longue phrase secrète pour ouvrir votre coffre.">De mémoire.</label>
+</fieldset>
+<div id="result" aria-live="polite"></div></aside></article></main>
 <script>
-const boxes = [...document.querySelectorAll('input')];
-const tips = ['Vérifiez votre phrase de passe sans fermer votre session.', 'Gardez une copie des codes de secours hors du téléphone.', 'Testez votre autre accès en gardant cette session ouverte.', 'Pensez à refaire ce test en changeant de téléphone.'];
-document.addEventListener('change', () => {
- const index = boxes.findIndex(box => !box.checked);
- document.getElementById('result').textContent = tips[index < 0 ? 3 : index];
-});
+const quiz = document.getElementById('quiz');
+function showTips() {
+  const tips = [...quiz.querySelectorAll('input:checked')].map(box => {
+    const p = document.createElement('p');
+    p.textContent = box.dataset.tip;
+    return p;
+  });
+  const result = document.getElementById('result');
+  result.replaceChildren();
+  if (tips.length) {
+    const heading = document.createElement('strong');
+    heading.textContent = 'Nos conseils';
+    result.append(heading, ...tips);
+  }
+}
+quiz.addEventListener('change', showTips);
+showTips();
 </script></body></html>
