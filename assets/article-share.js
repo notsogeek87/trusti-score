@@ -1,8 +1,8 @@
 // Utiliser les textes éditoriaux et le lien canonique, sans données du diagnostic.
 (() => {
-  const article = document.querySelector('main article');
-  const url = document.querySelector('link[rel="canonical"]')?.href;
-  if (!article || !url) return;
+  const article = document.querySelector('article') || document.querySelector('main') || document.body;
+  const url = document.querySelector('link[rel="canonical"]')?.href || location.origin + location.pathname;
+  if (document.querySelector('.article-share')) return;
   const title = article.dataset.shareTitle || article.querySelector('h1')?.textContent.trim() || document.title;
   const intro = article.dataset.shareIntro || document.querySelector('meta[name="description"]')?.content.trim();
   const text = [title, intro].filter(Boolean).join('\n\n');
@@ -62,5 +62,14 @@
   bar.append(copy, status);
   const lead = article.querySelector('.lead');
   if (lead) lead.after(bar);
-  else article.append(bar);
+  else {
+    const title = article.querySelector('h1');
+    const intro = title?.nextElementSibling;
+    if (intro?.matches('p')) {
+      let last = intro;
+      while (last.nextElementSibling?.matches('p')) last = last.nextElementSibling;
+      last.after(bar);
+    } else if (title) title.after(bar);
+    else article.prepend(bar);
+  }
 })();
