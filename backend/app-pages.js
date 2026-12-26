@@ -258,14 +258,40 @@ let loading = null;
 let lastFullLoad = 0;
 async function loadData() {
     lastFullLoad = Date.now();
-    const exports = await Promise.all(LANGS.map((l) => getJson(`${API}/export?lang=${l}`)));
+    const exports = await downloadCatalogue();
+    store = makeStore(exports, Date.now());
+    return store;
+}
+
+// Deux requêtes à la fois pour éviter de saturer l’API au démarrage.
+export async function downloadCatalogue() {
+    const result = [];
+    for (let i = 0; i < LANGS.length; i += 2) {
+        const batch = await Promise.all(LANGS.slice(i, i + 2).map(l => getJson(`${API}/export?lang=${l}`)));
+        result.push(...batch);
+    }
+    makeStore(result, Date.now()); // Valider aussi les exports destinés à l’image.
+    return result;
+}
+
+function makeStore(exports, at) {
     const apps = {};
     LANGS.forEach((l, i) => { apps[l] = new Map(exports[i].data.filter((a) => a && a.id && GRADES.includes(a.grade)).map((a) => [String(a.id), a])); });
     const fr = [...apps.fr.values()];
-    store = { at: Date.now(), slugs: buildSlugs(fr), apps, list: fr.map((a) => String(a.id)) };
+    if (LANGS.some(l => !apps[l].size)) throw new Error('Catalogue vide');
+    const catalogue = { at, slugs: buildSlugs(fr), apps, list: fr.map((a) => String(a.id)) };
     console.log(`📇 Fiches applications : ${fr.length} applications chargées`);
-    return store;
+    return catalogue;
 }
+
+// Copie publique incluse dans l’image uniquement, hors des fichiers servis.
+export function readSnapshot(file) {
+    const { at, exports } = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (!Number.isFinite(at) || at > Date.now() || Date.now() - at > 86400000)
+        throw new Error('Instantané périmé');
+    return makeStore(exports, at);
+}
+
 /** Empreinte de ce qui compte pour le visiteur : note, score, évaluation, nom. */
 const fingerprint = (a) => JSON.stringify([a.name, a.grade, a.gradeReason, a.assessment?.score ?? null, a.assessment?.provisional ?? null, a.assessment?.assessedAt ?? null, a.updatedAt ?? null]);
 
@@ -626,7 +652,7 @@ function renderSitemap(s) {
     const alt = (rest) => [...LANGS.map((l) => [l, l]), ['x-default', 'fr']].map(([hl, l]) => `    <xhtml:link rel="alternate" hreflang="${hl}" href="${pageUrl(l, rest)}"/>`).join('\n');
     const entry = (rest, lastmod) => LANGS.map((l) => `  <url>\n    <loc>${pageUrl(l, rest)}</loc>\n${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ''}${alt(rest)}\n  </url>`).join('\n');
     const latest = (a) => [a.updatedAt, a.assessmentDetail?.assessedAt, a.assessment?.assessedAt].map((x) => Date.parse(x)).filter((x) => !Number.isNaN(x)).sort().pop();
-    const day = (ms) => (ms ? new Date(ms).toISOString().slice(0, 10) : '');
+    const day = (ms) => (Number.isFinite(ms) ? new Date(ms).toISOString().slice(0, 10) : '');
     const apps = s.list.map((id) => s.apps.fr.get(id));
     const newest = Math.max(...apps.map(latest).filter(Boolean));
     return `<?xml version="1.0" encoding="UTF-8"?>
@@ -665,6 +691,11 @@ export function mountAppPages(app, publicDir) {
     const send = (res, html, maxAge = PAGE_MAX_AGE) => res.set('Cache-Control', `public, max-age=${maxAge}`).type('html').send(html);
     const unavailable = (res, lang) => res.status(503).set('Retry-After', '300').type('html').send(`<!DOCTYPE html><html lang="${lang}"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>TrustiScore</title><link rel="stylesheet" href="/assets/trusti.css"></head><body><main class="container"><p>${T[lang].unavailable}</p><p><a href="/">TrustiScore</a></p></main></body></html>`);
 
+    const snapshot = new URL('./catalogue.json', import.meta.url);
+    if (!process.env.TRUSTI_PUBLIC_API && fs.existsSync(snapshot)) {
+        try { store = readSnapshot(snapshot); }
+        catch (e) { console.warn('Catalogue embarqué ignoré', e.message); }
+    }
     // Chargement initial en arrière-plan, sans bloquer le démarrage.
     data().catch(() => {});
     setInterval(() => { poll(); }, POLL_EVERY).unref();

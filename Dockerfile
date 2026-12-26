@@ -21,7 +21,7 @@ RUN apk upgrade --no-cache \
            /opt/yarn-* /usr/local/bin/yarn /usr/local/bin/yarnpkg
 COPY --from=deps /app/backend/node_modules ./backend/node_modules
 COPY backend/package.json backend/server.js backend/app-pages.js backend/geo-block.js ./backend/
-COPY backend/seed-config.json* ./backend/
+COPY backend/catalogue.json* backend/seed-config.json* ./backend/
 # Pages publiques uniquement (pas les .md, scripts ni exemples de config)
 COPY *.html robots.txt sitemap.xml ./public/
 # Versions traduites (voir docs/guides/traduction.md)

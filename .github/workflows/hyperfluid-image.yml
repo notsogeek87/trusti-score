@@ -49,6 +49,9 @@ jobs:
             && grep -q "<svg" deploy/hyperfluid/hyperfluid.svg \
             || { echo "Logo indisponible : mention sans logo"; printf '<svg xmlns="http://www.w3.org/2000/svg"/>' > deploy/hyperfluid/hyperfluid.svg; }
 
+      - name: Préparer le catalogue public de secours
+        run: node scripts/snapshot-catalogue.mjs
+
       - name: Construire l'image
         run: docker build -t "ghcr.io/notsogeek87/trusti-score:${VERSION}" .
 
