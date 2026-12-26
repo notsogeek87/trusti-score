@@ -602,10 +602,10 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://trusti-score.eu/confidentialite"/>
   </url>
   <url><loc>https://trusti-score.eu/articles</loc></url>
-  <url><loc>https://trusti-score.eu/articles/messagerie-securisee-avocats</loc></url>
-  <url><loc>https://trusti-score.eu/articles/gestionnaires-mots-de-passe</loc></url>
-  <url><loc>https://trusti-score.eu/articles/publicite-ciblee-meta-justice-europeenne</loc></url>
-  <url><loc>https://trusti-score.eu/articles/fuite-donnees-fiscales-cnil-dgfip</loc></url>
+  <url><loc>https://trusti-score.eu/articles/messagerie-securisee-avocats</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://trusti-score.eu/articles/gestionnaires-mots-de-passe</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://trusti-score.eu/articles/publicite-ciblee-meta-justice-europeenne</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://trusti-score.eu/articles/fuite-donnees-fiscales-cnil-dgfip</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://trusti-score.eu/articles/ia-cabinets-avocats</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://trusti-score.eu/articles/fuite-donnees-ikea-yotpo</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://trusti-score.eu/articles/aare-alternative-libre-android-auto</loc><lastmod>2026-12-26</lastmod></url>

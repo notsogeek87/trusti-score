@@ -1,13 +1,13 @@
 {
   "_note": "Empreintes des sources FR au moment de la dernière mise à jour des traductions. Régénérer avec : node scripts/check-i18n.mjs --update",
   "pages": {
-    "index.html": "51df3278a4ed2037",
-    "simulateur.html": "bfc9f0e51d2d485b",
+    "index.html": "08075d68f60b884a",
+    "simulateur.html": "6f977abe02ee5238",
     "liens.html": "45f87bfb49fcbc55",
-    "mentions-legales.html": "86d5dbfd028684f8",
-    "confidentialite.html": "08d98779c495d07e",
+    "mentions-legales.html": "f401af414ab4c172",
+    "confidentialite.html": "4052660e17503d42",
     "presentation.html": "afa75a4ed23607f9",
-    "developpeurs.html": "d2e7a79f573ce12b"
+    "developpeurs.html": "13a633673c16d431"
   },
   "config": "a5c2e1e371ea22d8"
 }

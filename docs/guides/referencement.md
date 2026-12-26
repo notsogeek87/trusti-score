@@ -4,6 +4,10 @@ Audit du 21/11/2026 et préparation de la mise en ligne « indexable ».
 Périmètre : le site vitrine (ce dépôt). L'app web `app.trusti-score.eu` reste volontairement en
 `noindex` (robots.txt `Disallow: /`).
 
+## Règles actuelles
+
+Les pages publiques des huit langues sont ouvertes à l’indexation. Voir AGENTS.md et lancer `node scripts/check-seo.mjs`. Le tableau ci-dessous décrit la situation historique.
+
 ## État au moment de l'audit
 
 | # | Constat | Gravité | Statut |
@@ -25,22 +29,7 @@ Déjà bon : `hreflang` des 8 langues complets et cohérents, `lang` correct, ti
 uniques par page et par langue, `alt` sur les images, anciennes adresses redirigées en 301
 (`www.`, `trustiscore.eu`, `trusti-score.lielu.eu`), HTTPS, mobile (viewport).
 
-## Lever le `noindex` (le jour J)
-
-Pages à rendre indexables (8 langues) : `index`, `simulateur`, `developpeurs`,
-`mentions-legales`, `confidentialite` — les mêmes que dans `sitemap.xml`.
-`liens` (page pour QR code) et `presentation` (diapos) **restent** en `noindex`.
-
-```bash
-for p in index simulateur developpeurs mentions-legales confidentialite; do
-  for f in $p.html en/$p.html de/$p.html; do
-    sed -i 's#<meta name="robots" content="noindex, nofollow">#<meta name="robots" content="index, follow">#' "$f"
-  done
-done
-node scripts/check-i18n.mjs --update && node scripts/check-i18n.mjs
-```
-
-Puis, après déploiement :
+## Suivi après déploiement
 
 1. **Google Search Console** : ajouter la propriété `trusti-score.eu` (vérification DNS), soumettre
    `https://trusti-score.eu/sitemap.xml`, demander l'indexation de l'accueil.

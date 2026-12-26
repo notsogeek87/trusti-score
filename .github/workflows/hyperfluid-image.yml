@@ -35,6 +35,9 @@ jobs:
       - name: Vérifier les notes de l’article avocats
         run: node scripts/check-avocats-notes.mjs
 
+      - name: Vérifier le référencement des pages et articles
+        run: node scripts/check-seo.mjs
+
       - name: Version
         run: |
           echo "VERSION=1.0.${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
