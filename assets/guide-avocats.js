@@ -7,7 +7,7 @@ async function refreshGrades() {
   const groups = [...catalogue.querySelectorAll('h3')].map(title => ({
     title, tip: title.nextElementSibling, entries: []
   }));
-  const id = link => new URL(link.href).searchParams.get('app');
+  const id = link => link.dataset.app;
   try {
     const response = await fetch('/articles/notes.json', {
       signal: AbortSignal.timeout(8000)

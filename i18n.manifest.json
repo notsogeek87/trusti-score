@@ -1,7 +1,7 @@
 {
   "_note": "Empreintes des sources FR au moment de la dernière mise à jour des traductions. Régénérer avec : node scripts/check-i18n.mjs --update",
   "pages": {
-    "index.html": "08075d68f60b884a",
+    "index.html": "384561cc1e11a248",
     "simulateur.html": "6f977abe02ee5238",
     "liens.html": "45f87bfb49fcbc55",
     "mentions-legales.html": "f401af414ab4c172",

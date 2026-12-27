@@ -6,7 +6,7 @@ import { mountAppPages } from '../backend/app-pages.js';
 
 const root = new URL('../', import.meta.url);
 const html = await fs.readFile(new URL('articles/messagerie-securisee-avocats.html', root), 'utf8');
-const selector = /\?app=([^"]+)"><span class="grade" data-grade="([A-E])">\2<\/span><span class="app-name">[^<]+<\/span>/g;
+const selector = /data-app="([^"]+)"><span class="grade" data-grade="([A-E])">\2<\/span><span class="app-name">[^<]+<\/span>/g;
 const displayed = [...html.matchAll(selector)].map(([, id, grade]) => ({
   id, grade,
 }));
