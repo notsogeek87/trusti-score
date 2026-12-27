@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { buildSlugs, mountAppPages } from '../backend/app-pages.js';
-import selections from '../backend/selections.js';
 
 const express = createRequire(new URL('../backend/package.json', import.meta.url))('express');
 const catalog = JSON.parse(readFileSync(process.argv[2], 'utf8'));
@@ -24,25 +23,15 @@ const get = path => request('http://127.0.0.1:' + server.address().port + path, 
 try {
     const xml = await (await get('/sitemap-applications.xml')).text();
     const urls = new Set([...xml.matchAll(/<loc>https:\/\/trusti-score.eu([^<]+)<\/loc>/g)].map(m => m[1]));
-    for (const [key,,from,to] of selections) {
-        assert(urls.has('/alternatives/' + key), key);
-        for (const slug of (from + ' ' + to).split(' ')) assert(bySlug.has(slug), slug);
+    assert.equal(urls.size, (byId.size + 1) * 8);
+    for (const path of ['/alternatives', '/alternatives/gmail', '/categories', '/comparatifs', '/en/comparatifs/gmail-vs-proton-mail', '/migrations/gmail-vers-proton-mail']) {
+        assert.equal((await get(path)).status, 404, path);
     }
-    assert(urls.has('/migrations/gmail-vers-proton-mail'));
-    assert(urls.has('/comparatifs/gmail-vs-proton-mail'));
     for (const path of urls) {
         const response = await get(path);
         assert.equal(response.status, 200, path);
         const html = await response.text();
         assert(html.includes('rel="canonical" href="https://trusti-score.eu' + path + '"'), path);
-        if (path.includes('/comparatifs/')) {
-            assert.equal((html.match(/<th scope="row">/g) || []).length, 9, path);
-            assert.equal((html.match(/rel="alternate" hreflang=/g) || []).length, 9, path);
-        }
-        if (path.startsWith('/migrations/')) {
-            assert(html.includes('<ol><li>') && html.includes('Source —'), path);
-            assert(!html.includes('[object Object]') && !html.includes('**'), path);
-        }
         for (const [,link] of html.matchAll(/href="(\/(?:[a-z]{2}\/)?(?:applications|categories|alternatives|comparatifs|migrations)[^"]*)"/g)) assert(urls.has(link), link);
     }
     let redirects = 0;
@@ -63,7 +52,7 @@ try {
         for (const [,slug,id] of html.matchAll(/href="\/applications\/([^"]+)" data-app="([^"]+)"/g)) assert.equal(byId.get(id), slug);
     }
     assert.equal((await get('/alternatives/inconnue')).status, 404);
-    console.log(urls.size, 'URL,', redirects, 'redirections,', selections.length, 'sélections');
+    console.log(urls.size, 'URL,', redirects, 'redirections,');
 } finally {
     server.close();
 }
