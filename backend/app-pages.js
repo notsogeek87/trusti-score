@@ -198,8 +198,18 @@ const T = {
 const GRADES = ['A', 'B', 'C', 'D', 'E'];
 const TRUSTI_PLAY = 'https://play.google.com/store/apps/details?id=eu.trusti.app';
 /** Lien vers l'app web, marqué ?src=site pour compter les visites venues des fiches (journal du serveur de l'app). */
-const trustiLink = (url) => {
-    try { const u = new URL(safeUrl(url) || 'https://app.trusti-score.eu/'); u.searchParams.set('src', 'site'); return u.toString(); } catch { return 'https://app.trusti-score.eu/?src=site'; }
+const journeyLabels = {
+    fr: ['Voir les alternatives dans Trusti', 'Migrer pas à pas'],
+    en: ['View alternatives in Trusti', 'Migrate step by step'],
+    de: ['Alternativen in Trusti ansehen', 'Schritt für Schritt wechseln'],
+    es: ['Ver alternativas en Trusti', 'Migrar paso a paso'],
+    it: ['Vedi le alternative in Trusti', 'Migra passo dopo passo'],
+    nl: ['Alternatieven bekijken in Trusti', 'Stap voor stap overstappen'],
+    pl: ['Zobacz alternatywy w Trusti', 'Przejdź krok po kroku'],
+    pt: ['Ver alternativas no Trusti', 'Migrar passo a passo'],
+};
+const trustiLink = (url, view) => {
+    try { const u = new URL(safeUrl(url) || 'https://app.trusti-score.eu/'); u.searchParams.set('src', 'site'); if (view) u.searchParams.set('view', view); return u.toString(); } catch { return 'https://app.trusti-score.eu/?src=site'; }
 };
 /** Lien Play Store de Trusti avec un referrer UTM : la console Play montre les installations venues des fiches. */
 const trustiPlayLink = (slug) => `${TRUSTI_PLAY}&referrer=${encodeURIComponent(`utm_source=trusti-score.eu&utm_medium=fiche&utm_campaign=${slug}`)}`;
@@ -353,26 +363,19 @@ async function alternatives(s, id, lang) {
     if (hit && Date.now() - hit.at < ALT_TTL) return hit.ids;
     const now = Date.now();
     if (now - altWindow.start > 60000) altWindow = { start: now, count: 0 };
-    let ids = null;
+    // Une réponse vide est définitive. En cas de panne, seul le cache de Trusti fait foi.
     if (altWindow.count < ALT_CALLS_PER_MIN) {
         altWindow.count++;
         try {
             const j = await getJson(`${API}/apps/${encodeURIComponent(id)}/alternatives?lang=${lang}`);
-            ids = (j.data || []).map((a) => String(a.id)).filter((x) => s.apps.fr.has(x));
-            altCache.set(key, { at: now, ids });
-        } catch { /* on se rabat sur la catégorie */ }
+            if (Array.isArray(j.data)) {
+                const ids = j.data.map(a => String(a.id)).filter(x => s.apps.fr.has(x)).slice(0, 8);
+                altCache.set(key, { at: now, ids });
+                return ids;
+            }
+        } catch { /* Repli sur la dernière réponse valide. */ }
     }
-    if (!ids || !ids.length) {
-        // Repli : mêmes catégorie, meilleure note, les mieux classées d'abord.
-        const app = s.apps.fr.get(id);
-        const rank = (a) => GRADES.indexOf(a.grade);
-        ids = [...s.apps.fr.values()]
-            .filter((a) => a.category && a.category === app.category && rank(a) < rank(app))
-            .sort((a, b) => rank(a) - rank(b) || (b.assessment?.score ?? 0) - (a.assessment?.score ?? 0))
-            .slice(0, 6).map((a) => String(a.id));
-        if (hit) ids = hit.ids.length ? hit.ids : ids;
-    }
-    return ids.slice(0, 8);
+    return hit?.ids ?? null;
 }
 
 // ---------------------------------------------------------------- traductions des critères (config du site)
@@ -536,7 +539,9 @@ function renderApp(s, id, lang, altIds, labels, robots) {
             </div>`;
     }).join('\n');
 
-    const alts = altIds.map((x) => s.apps[lang].get(x) || s.apps.fr.get(x)).filter(Boolean).map((b) => {
+    const [seeAlternatives, migrate] = journeyLabels[lang];
+    const action = (view, label) => `<a class="btn btn-primary" href="${esc(trustiLink(a.trustiUrl, view))}" target="_blank" rel="noopener">${esc(label)}</a>`;
+    const alts = (altIds || []).map((x) => s.apps[lang].get(x) || s.apps.fr.get(x)).filter(Boolean).map((b) => {
         const bs = s.slugs.byId.get(String(b.id));
         return `<li><a href="${abs(lang, `applications/${esc(bs)}`)}">${badge(b.grade, 'sm')}${icon(b, 36, 'app-icon sm')}<span><span class="nm">${esc(s.apps.fr.get(String(b.id)).name)}</span>${b.developer ? `<small>${esc(b.developer)}</small>` : ''}</span></a></li>`;
     }).join('');
@@ -577,7 +582,11 @@ ${crits}
         <section>
             <div class="sec-inner wide">
                 <h2>${esc(t.alternatives(shortName))}</h2>
-                ${alts ? `<ul class="alts">${alts}</ul>` : `<p>${t.noAlt}</p>`}
+                ${alts ? `<ul class="alts">${alts}</ul>` : altIds === null ? '' : `<p>${t.noAlt}</p>`}
+                ${(alts || altIds === null) && a.trustiUrl ? `<div class="actions">
+                    ${action('alternatives', seeAlternatives)}
+                    ${alts && ['C', 'D', 'E'].includes(a.grade) ? action('migration', migrate) : ''}
+                </div>` : ''}
                 <p class="fine">${t.attribution} <a href="${abs(lang, 'developpeurs')}">${t.api}</a></p>
             </div>
         </section>${sticky}`;

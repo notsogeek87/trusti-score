@@ -13,7 +13,15 @@ const exportsByLang = new Map();
 for (const lang of ['fr','en','de','es','it','nl','pl','pt']) {
     exportsByLang.set(lang, process.argv[3] ? JSON.parse(readFileSync(process.argv[3] + '/' + lang + '.json', 'utf8')) : catalog);
 }
-globalThis.fetch = async url => ({ ok: true, json: async () => url.includes('/export?') ? exportsByLang.get(new URL(url).searchParams.get('lang')) : { data: [] } });
+const source = catalog.data.find(a => ['C','D','E'].includes(a.grade) && a.trustiUrl);
+const target = catalog.data.find(a => a.grade === 'A');
+assert(source && target);
+globalThis.fetch = async url => {
+    if (url.includes('/export?')) return { ok: true, json: async () => exportsByLang.get(new URL(url).searchParams.get('lang')) };
+    const id = new URL(url).pathname.split('/').at(-2);
+    if (id === String(target.id)) throw new Error('API indisponible');
+    return { ok: true, json: async () => ({ data: id === String(source.id) ? [target] : [] }) };
+};
 process.env.TRUSTI_PUBLIC_API = 'https://test.invalid';
 const app = express();
 mountAppPages(app, process.cwd());
@@ -21,6 +29,13 @@ const server = app.listen(0, '127.0.0.1');
 await new Promise(resolve => server.once('listening', resolve));
 const get = path => request('http://127.0.0.1:' + server.address().port + path, { redirect: 'manual' });
 try {
+    const profile = async a => (await get('/applications/' + byId.get(String(a.id)))).text();
+    const linked = await profile(source);
+    assert(linked.includes('view=alternatives') && linked.includes('view=migration'));
+    const offline = await profile(target);
+    assert(offline.includes('view=alternatives') && !offline.includes('view=migration'));
+    const empty = await profile(catalog.data.find(a => a !== source && a !== target));
+    assert(!empty.includes('view=alternatives') && !empty.includes('view=migration'));
     const xml = await (await get('/sitemap-applications.xml')).text();
     const urls = new Set([...xml.matchAll(/<loc>https:\/\/trusti-score.eu([^<]+)<\/loc>/g)].map(m => m[1]));
     assert.equal(urls.size, (byId.size + 1) * 8);
