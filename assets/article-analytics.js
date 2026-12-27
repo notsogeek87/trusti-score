@@ -19,8 +19,8 @@
     const network = networks.get(target.hostname);
     if (network && target.closest('.article-share')) {
       track('article-share-click', { network });
-    } else if (target.origin === 'https://app.trusti-score.eu') {
-      const id = new URL(target.href).searchParams.get('app');
+    } else if (target.dataset.app || target.origin === 'https://app.trusti-score.eu') {
+      const id = target.dataset.app || new URL(target.href).searchParams.get('app');
       if (id && /^[a-z0-9_-]{1,64}$/i.test(id)) track('article-app-profile', { app: id });
       else track('article-app-open');
     }

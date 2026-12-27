@@ -1,6 +1,7 @@
 // Fiches publiques des applications notées : /applications/<slug> (FR), /en/…, /de/…, /es/…, /it/…, /nl/…, /pl/…, /pt/…
 // Générées à la demande depuis l'export de l'API ouverte (api.trusti-score.eu), mis en cache.
 // Voir docs/guides/referencement.md.
+import selections from './selections.js';
 import fs from 'fs';
 import path from 'path';
 
@@ -226,7 +227,7 @@ export function slugify(s) {
 export function buildSlugs(apps) {
     const bySlug = new Map();
     const sorted = [...apps].sort((a, b) => String(a.id).localeCompare(String(b.id)));
-    const clean = (id) => /^[a-z][a-z0-9-]{1,59}$/.test(id) && !id.startsWith('app-');
+    const clean = (id) => /^[a-z][a-z0-9-]{1,59}$/.test(id) && !id.startsWith('app-') && !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(id);
     // D'abord les identifiants propres (prioritaires), puis les autres.
     for (const pass of [true, false]) {
         for (const a of sorted) {
@@ -281,6 +282,7 @@ function makeStore(exports, at) {
     if (LANGS.some(l => !apps[l].size)) throw new Error('Catalogue vide');
     const catalogue = { at, slugs: buildSlugs(fr), apps, list: fr.map((a) => String(a.id)) };
     console.log(`📇 Fiches applications : ${fr.length} applications chargées`);
+    catalogue.discovery = discovery(catalogue);
     return catalogue;
 }
 
@@ -330,6 +332,7 @@ async function poll() {
                     if (app?.data) store.apps[lang].set(id, { ...app.data, assessmentDetail: detail?.data ?? null });
                 }
             }
+            store.discovery = discovery(store);
             console.log(`🔄 Fiches applications mises à jour : ${changed.map((id) => store.apps.fr.get(id)?.name || id).join(', ')}`);
         }
         altCache.clear();   // une note qui change peut modifier les alternatives des autres apps
@@ -377,7 +380,7 @@ async function alternatives(s, id, lang) {
 
 // ---------------------------------------------------------------- traductions des critères (config du site)
 function criteriaLabels(publicDir) {
-    const out = { fr: {}, en: {}, de: {} };
+    const out = Object.fromEntries(LANGS.map(lang => [lang, {}]));
     try {
         const fr = JSON.parse(fs.readFileSync(path.join(publicDir, 'assets', 'config.json'), 'utf8')).criteria;
         for (const lang of LANGS) {
@@ -440,7 +443,8 @@ const STYLE = `
 function layout({ lang, title, description, canonicalPath, alternatesPath, robots, ogImage, jsonLd, header, main, extraHead = '' }) {
     const t = T[lang];
     const href = (l) => `${SITE}/${T[l].prefix}${alternatesPath}`;
-    const sw = LANGS.map((l) => `<a href="${abs(l, alternatesPath)}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('');
+    const locales = alternatesPath ? LANGS : [];
+    const sw = locales.map((l) => `<a href="${abs(l, alternatesPath)}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('');
     return `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
@@ -450,8 +454,8 @@ function layout({ lang, title, description, canonicalPath, alternatesPath, robot
     <meta name="robots" content="${robots}">
     <meta name="description" content="${esc(description)}">
     <link rel="icon" type="image/png" href="/assets/logo.png">
-${LANGS.map((l) => `    <link rel="alternate" hreflang="${l}" href="${href(l)}">`).join('\n')}
-    <link rel="alternate" hreflang="x-default" href="${href('fr')}">
+${locales.map((l) => `    <link rel="alternate" hreflang="${l}" href="${href(l)}">`).join('\n')}
+${alternatesPath ? `    <link rel="alternate" hreflang="x-default" href="${href('fr')}">` : ''}
     <link rel="canonical" href="${SITE}/${canonicalPath}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="TrustiScore">
@@ -471,7 +475,7 @@ ${LANGS.map((l) => `    <link rel="alternate" hreflang="${l}" href="${href(l)}">
     <a href="#contenu" class="skip-link">${t.skip}</a>
     <header>
 ${header}
-        <nav class="lang-switch" aria-label="${t.langNav}">${sw}</nav>
+${sw ? `        <nav class="lang-switch" aria-label="${t.langNav}">${sw}</nav>` : ''}
     </header>
     <main id="contenu" class="container">
 ${main}
@@ -578,6 +582,7 @@ ${crits}
             <div class="sec-inner wide">
                 <h2>${esc(t.alternatives(shortName))}</h2>
                 ${alts ? `<ul class="alts">${alts}</ul>` : `<p>${t.noAlt}</p>`}
+                ${lang === 'fr' ? relatedLinks(s, id) : ''}
                 <p class="fine">${t.attribution} <a href="${abs(lang, 'developpeurs')}">${t.api}</a></p>
             </div>
         </section>${sticky}`;
@@ -628,6 +633,7 @@ function renderList(s, lang, robots) {
     const n = all.length;
     const header = `        <p class="crumbs"><a href="${abs(lang)}">${t.home}</a></p>
         <h1>${t.listH1}</h1>
+        ${lang === 'fr' ? `<p>${explore}</p>` : ''}
         <p>${esc(t.listIntro(n))}</p>`;
     const main = `        <section>
             <div class="sec-inner wide">
@@ -648,6 +654,80 @@ ${groups}`;
     return layout({ lang, title: t.listTitle, description: clip(t.listDesc(n), 158), canonicalPath: `${T[lang].prefix}applications`, alternatesPath: 'applications', robots, ogImage: og, jsonLd, header, main, extraHead: filterJs });
 }
 
+const explore = '<a href="/categories">Catégories</a> · <a href="/alternatives">Alternatives</a>';
+
+function discovery(s) {
+    const categories = new Map(), guides = new Map(), related = new Map();
+    const resolve = keys => keys.split(' ').map(key => s.slugs.bySlug.get(key)).filter(Boolean);
+    for (const id of s.list) {
+        const name = s.apps.fr.get(id).category;
+        if (!name) continue;
+        const key = slugify(name);
+        if (!categories.has(key)) categories.set(key, { name, ids: [] });
+        categories.get(key).ids.push(id);
+    }
+    // Ne pas indexer de comparatif avec une seule fiche.
+    for (const [key, group] of categories) if (group.ids.length < 2) categories.delete(key);
+    for (const [key, name, from, to, tip] of selections) {
+        const sources = resolve(from), ids = resolve(to);
+        if (!sources.length || ids.length < 2) continue;
+        guides.set(key, { name, sources, ids, tip });
+        for (const id of [...sources, ...ids]) {
+            if (!related.has(id)) related.set(id, []);
+            related.get(id).push(`<a href="/alternatives/${key}">Alternatives à ${esc(name)}</a>`);
+        }
+    }
+    return { categories, guides, related };
+}
+
+function relatedLinks(s, id) {
+    const links = [...(s.discovery.related.get(id) || [])];
+    const category = s.apps.fr.get(id).category;
+    if (category && s.discovery.categories.has(slugify(category))) {
+        links.unshift(`<a href="/categories/${slugify(category)}">${esc(category)}</a>`);
+    }
+    return links.length ? `<p>${links.join(' · ')}</p>` : '';
+}
+
+function renderDiscovery(s, route, robots) {
+    const [section, key] = route.split('/');
+    const isGuide = section === 'alternatives';
+    const groups = isGuide ? s.discovery.guides : s.discovery.categories;
+    const label = isGuide ? 'Alternatives' : 'Catégories';
+    const group = groups.get(key);
+    if (key && !group) return null;
+    const heading = g => isGuide ? `Alternatives à ${g.name}` : g.name;
+    const title = group ? heading(group) : isGuide ? 'Quel service souhaitez-vous remplacer ?' : 'Applications par catégorie';
+    const description = group?.tip || (group
+        ? `${group.name} — comparez les ${group.ids.length} applications par note de souveraineté numérique et consultez les critères de chaque fiche.`
+        : isGuide ? 'Choisissez votre service actuel pour comparer les solutions et préparer votre migration.'
+            : 'Explorez les catégories qui comptent au moins deux applications évaluées par TrustiScore.');
+    const cards = ids => `<ul class="alts">${ids.map(id => {
+        const a = s.apps.fr.get(id);
+        return `<li><a href="/applications/${s.slugs.byId.get(id)}">${badge(a.grade, 'sm')}<span class="nm">${esc(a.name)}<small>${esc(a.developer || '')}</small></span></a></li>`;
+    }).join('')}</ul>`;
+    const block = (name, body) => `<section><div class="sec-inner wide"><h2>${esc(name)}</h2>${body}</div></section>`;
+    let main;
+    if (!group) {
+        const entries = [...groups].sort((a,b) => a[1].name.localeCompare(b[1].name, 'fr'));
+        main = block(label, `<ul class="app-list">${entries.map(([slug,g]) =>
+            `<li><a href="/${section}/${slug}">${esc(heading(g))} (${g.ids.length})</a></li>`).join('')}</ul>`);
+    } else {
+        const ids = [...group.ids].sort((a,b) => s.apps.fr.get(a).grade.localeCompare(s.apps.fr.get(b).grade));
+        main = (isGuide ? block('Votre point de départ', cards(group.sources)) : '')
+            + block('Comparer les notes', '<p>La note de A à E mesure la souveraineté numérique. Ouvrez une fiche pour consulter les cinq critères et vérifier si le service répond à vos besoins.</p>' + cards(ids));
+        const links = isGuide
+            ? group.sources.map(id => s.apps.fr.get(id).category).filter(c => c && s.discovery.categories.has(slugify(c)))
+                .map(c => `<a href="/categories/${slugify(c)}">${esc(c)}</a>`)
+            : ids.flatMap(id => s.discovery.related.get(id) || []);
+        if (links.length) main += block('À explorer', [...new Set(links)].join(' · '));
+    }
+    const header = `<p class="crumbs"><a href="/">TrustiScore</a> › <a href="/applications">Applications</a> › ${explore}</p><h1>${esc(title)}</h1><p>${esc(description)}</p>`;
+    return layout({ lang: 'fr', title: title + ' | TrustiScore', description, canonicalPath: route,
+        robots, header, main, ogImage: SITE + '/assets/logo.png',
+        jsonLd: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url: SITE + '/' + route, inLanguage: 'fr', description } });
+}
+
 function renderSitemap(s) {
     const alt = (rest) => [...LANGS.map((l) => [l, l]), ['x-default', 'fr']].map(([hl, l]) => `    <xhtml:link rel="alternate" hreflang="${hl}" href="${pageUrl(l, rest)}"/>`).join('\n');
     const entry = (rest, lastmod) => LANGS.map((l) => `  <url>\n    <loc>${pageUrl(l, rest)}</loc>\n${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ''}${alt(rest)}\n  </url>`).join('\n');
@@ -658,6 +738,8 @@ function renderSitemap(s) {
     return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${entry('applications', day(newest))}
+${['categories', 'alternatives', ...[...s.discovery.categories.keys()].map(k => 'categories/' + k),
+    ...[...s.discovery.guides.keys()].map(k => 'alternatives/' + k)].map(route => `  <url><loc>${SITE}/${route}</loc></url>`).join('\n')}
 ${apps.map((a) => entry(`applications/${s.slugs.byId.get(String(a.id))}`, day(latest(a)))).join('\n')}
 </urlset>
 `;
@@ -700,6 +782,21 @@ export function mountAppPages(app, publicDir) {
     data().catch(() => {});
     setInterval(() => { poll(); }, POLL_EVERY).unref();
 
+    for (const section of ['categories', 'alternatives']) {
+        app.get('/' + section + '/:key?', async (req, res, next) => {
+            try {
+                const s = await data();
+                if (!s) return unavailable(res, 'fr');
+                const key = req.params.key;
+                if (key && !/^[a-z0-9-]+$/.test(key)) return next();
+                const route = section + (key ? '/' + key : '');
+                const html = renderDiscovery(s, route, ROBOTS);
+                if (!html) return next();
+                if (req.path !== '/' + route) return res.redirect(301, '/' + route);
+                send(res, html);
+            } catch (e) { next(e); }
+        });
+    }
     for (const lang of LANGS) {
         const prefix = lang === 'fr' ? '' : `/${lang}`;
         app.get(`${prefix}/applications/`, (req, res, next) => (req.path.endsWith('/') ? res.redirect(301, `${prefix}/applications`) : next()));
