@@ -9,8 +9,12 @@ const express = createRequire(new URL('../backend/package.json', import.meta.url
 const catalog = JSON.parse(readFileSync(process.argv[2], 'utf8'));
 const { byId, bySlug } = buildSlugs(catalog.data);
 const request = globalThis.fetch;
-// Même export pour les huit routes, sans solliciter l’API pendant le test.
-globalThis.fetch = async url => ({ ok: true, json: async () => url.includes('/export?') ? catalog : { data: [] } });
+// Facultatif : répertoire contenant les huit exports fr.json, en.json, etc.
+const exportsByLang = new Map();
+for (const lang of ['fr','en','de','es','it','nl','pl','pt']) {
+    exportsByLang.set(lang, process.argv[3] ? JSON.parse(readFileSync(process.argv[3] + '/' + lang + '.json', 'utf8')) : catalog);
+}
+globalThis.fetch = async url => ({ ok: true, json: async () => url.includes('/export?') ? exportsByLang.get(new URL(url).searchParams.get('lang')) : { data: [] } });
 process.env.TRUSTI_PUBLIC_API = 'https://test.invalid';
 const app = express();
 mountAppPages(app, process.cwd());
@@ -24,12 +28,22 @@ try {
         assert(urls.has('/alternatives/' + key), key);
         for (const slug of (from + ' ' + to).split(' ')) assert(bySlug.has(slug), slug);
     }
+    assert(urls.has('/migrations/gmail-vers-proton-mail'));
+    assert(urls.has('/comparatifs/gmail-vs-proton-mail'));
     for (const path of urls) {
         const response = await get(path);
         assert.equal(response.status, 200, path);
         const html = await response.text();
         assert(html.includes('rel="canonical" href="https://trusti-score.eu' + path + '"'), path);
-        for (const [,link] of html.matchAll(/href="(\/(?:applications|categories|alternatives)[^"]*)"/g)) assert(urls.has(link), link);
+        if (path.includes('/comparatifs/')) {
+            assert.equal((html.match(/<th scope="row">/g) || []).length, 9, path);
+            assert.equal((html.match(/rel="alternate" hreflang=/g) || []).length, 9, path);
+        }
+        if (path.startsWith('/migrations/')) {
+            assert(html.includes('<ol><li>') && html.includes('Source —'), path);
+            assert(!html.includes('[object Object]') && !html.includes('**'), path);
+        }
+        for (const [,link] of html.matchAll(/href="(\/(?:[a-z]{2}\/)?(?:applications|categories|alternatives|comparatifs|migrations)[^"]*)"/g)) assert(urls.has(link), link);
     }
     let redirects = 0;
     for (const [id,slug] of byId) {
