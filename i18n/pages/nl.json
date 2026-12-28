@@ -553,5 +553,15 @@
  "Stability commitment: in version 1, no field is removed or renamed. New fields may appear.": "Stabiliteitsbelofte: in versie 1 wordt geen enkel veld verwijderd of hernoemd. Er kunnen nieuwe velden bijkomen.",
  "A question, an idea, a bug?": "Een vraag, een idee, een bug?",
  "Let's talk on Matrix": "Laten we praten op Matrix",
-  "News and guides (FR)": "Nieuws en gidsen (FR)"
+ "News and guides (FR)": "Nieuws en gidsen (FR)",
+ "Digital sovereignty ratings for apps | TrustiScore": "Digitale soevereiniteit van apps | TrustiScore",
+ "Digital sovereignty ratings for apps. Find out where your data is hosted, which laws apply and what alternatives you can choose.": "Digitale soevereiniteit van apps. Ontdek waar je gegevens worden opgeslagen, welke wetten gelden en welke alternatieven je hebt.",
+ "How digitally sovereign are your apps?": "Hoe digitaal soeverein zijn jouw apps?",
+ "TrustiScore rates the digital sovereignty of apps from A to E.": "TrustiScore beoordeelt de digitale soevereiniteit van apps van A tot E.",
+ "Find out where your data is hosted, which laws apply and what alternatives you can choose.": "Ontdek waar je gegevens worden opgeslagen, welke wetten gelden en welke alternatieven je hebt.",
+ "Popular apps": "Populaire apps",
+ "Latest articles and guides (in French)": "Recente artikelen en gidsen (in het Frans)",
+ "Explore all app ratings": "Bekijk alle beoordelingen",
+ "Apps": "Apps",
+ "Excerpt from the Signal search response (selected fields):": "Uittreksel uit het zoekresultaat voor Signal (geselecteerde velden):"
 }

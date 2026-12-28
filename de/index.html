@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="color-scheme" content="light">
     <meta name="robots" content="index, follow">
-    <meta name="description" content="TrustiScore bewertet die digitale Souveränität von Apps: Hosting in Europa, DSGVO, Transparenz. Entdecken Sie die Note von A bis E Ihrer Lieblings-Apps.">
+    <meta name="description" content="Digitale Souveränität von Apps. Erfahren Sie, wo Ihre Daten liegen, welche Gesetze gelten und welche Alternativen Sie haben.">
     <link rel="icon" type="image/png" href="../assets/logo.png">
     <link rel="alternate" hreflang="fr" href="https://trusti-score.eu/">
     <link rel="alternate" hreflang="en" href="https://trusti-score.eu/en/">
@@ -20,16 +20,16 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="TrustiScore">
     <meta property="og:locale" content="de_DE">
-    <meta property="og:title" content="TrustiScore - Holen Sie sich Ihre digitale Souveränität zurück">
-    <meta property="og:description" content="TrustiScore bewertet die digitale Souveränität von Apps: Hosting in Europa, DSGVO, Transparenz. Entdecken Sie die Note von A bis E Ihrer Lieblings-Apps.">
+    <meta property="og:title" content="Digitale Souveränität von Apps | TrustiScore">
+    <meta property="og:description" content="Digitale Souveränität von Apps. Erfahren Sie, wo Ihre Daten liegen, welche Gesetze gelten und welche Alternativen Sie haben.">
     <meta property="og:url" content="https://trusti-score.eu/de/">
     <meta property="og:image" content="https://trusti-score.eu/assets/og-image-de.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="TrustiScore: die digitale Souveränität von Apps, bewertet von A bis E">
     <meta name="twitter:card" content="summary_large_image">
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://trusti-score.eu/#org","name":"TrustiScore","url":"https://trusti-score.eu/","logo":"https://trusti-score.eu/assets/logo.png","email":"contact@trusti-score.eu","sameAs":["https://github.com/notsogeek87/trusti-score","https://github.com/notsogeek87/trusti","https://matrix.to/#/%23trusti-score:matrix.org"]},{"@type":"WebSite","@id":"https://trusti-score.eu/#website","name":"TrustiScore","url":"https://trusti-score.eu/","inLanguage":["fr","en","de","es","it","nl","pl","pt"],"publisher":{"@id":"https://trusti-score.eu/#org"}},{"@type":"WebPage","url":"https://trusti-score.eu/de/","name":"TrustiScore - Holen Sie sich Ihre digitale Souveränität zurück","description":"TrustiScore bewertet die digitale Souveränität von Apps: Hosting in Europa, DSGVO, Transparenz. Entdecken Sie die Note von A bis E Ihrer Lieblings-Apps.","inLanguage":"de","isPartOf":{"@id":"https://trusti-score.eu/#website"}}]}</script>
-    <title>TrustiScore - Holen Sie sich Ihre digitale Souveränität zurück</title>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://trusti-score.eu/#org","name":"TrustiScore","url":"https://trusti-score.eu/","logo":"https://trusti-score.eu/assets/logo.png","email":"contact@trusti-score.eu","sameAs":["https://github.com/notsogeek87/trusti-score","https://github.com/notsogeek87/trusti","https://matrix.to/#/%23trusti-score:matrix.org"]},{"@type":"WebSite","@id":"https://trusti-score.eu/#website","name":"TrustiScore","url":"https://trusti-score.eu/","inLanguage":["fr","en","de","es","it","nl","pl","pt"],"publisher":{"@id":"https://trusti-score.eu/#org"}},{"@type":"WebPage","url":"https://trusti-score.eu/de/","name":"Digitale Souveränität von Apps | TrustiScore","description":"Digitale Souveränität von Apps. Erfahren Sie, wo Ihre Daten liegen, welche Gesetze gelten und welche Alternativen Sie haben.","inLanguage":"de","isPartOf":{"@id":"https://trusti-score.eu/#website"}}]}</script>
+    <title>Digitale Souveränität von Apps | TrustiScore</title>
     <link rel="stylesheet" href="../assets/trusti.css">
     <style>
         /* ---------- Pastilles de notes (partagées : échelle, exemples, cartes) ---------- */
@@ -97,22 +97,31 @@
             margin-top: clamp(24px, 6vw, 64px);
             font-family: var(--serif);
             font-weight: 700;
-            font-size: clamp(3.25rem, 1.4rem + 9vw, 7rem);
-            line-height: 0.95;
+            font-size: clamp(2.15rem, 1.5rem + 3.6vw, 4.5rem);
+            max-width: 24ch; text-wrap: balance; overflow-wrap: anywhere;
+            line-height: 1.05;
             letter-spacing: -0.02em;
         }
         .home header .tagline {
             margin: 16px 0 0;
-            max-width: 20ch;
+            max-width: 42ch;
             font-family: var(--serif);
             font-weight: 500;
-            font-size: clamp(1.5rem, 1.1rem + 2vw, 2.5rem);
+            font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
             line-height: 1.15;
             text-wrap: balance;
         }
         .hero-pitch { margin-top: 32px; max-width: 62ch; }
         .hero-pitch p { margin: 0 0 14px; }
-        .hero-promise { font-weight: 700; font-size: 1.1875rem; }
+        .featured { margin-top: 32px; }
+        .featured h2 { font-size: 1.125rem; }
+        .featured ul, .latest ul { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style: none; }
+        .featured li a, .latest li a { display: block; padding: 12px 16px; border: 1px solid var(--line); background: var(--paper-2); border-radius: 12px; color: var(--nuit); font-weight: 600; }
+        .latest ul { flex: 1 0 100%; margin: 0; }
+        .latest li { flex: 1 1 235px; }
+        .latest li a { height: 100%; }
+        .latest time { display: block; font-size: .875rem; color: var(--ink-2); margin-bottom: 6px; }
+        .catalog-total { color: var(--nuit); font-weight: 700; }
         .hero-actions { display: flex; flex-wrap: wrap; gap: 14px 16px; margin-top: 28px; }
         .hero-pitch .playstore-note { margin: 44px 0 0; padding-top: 20px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 0.9375rem; }
         .hero-avail { margin: 28px 0 0; font-weight: 600; }
@@ -157,6 +166,11 @@
 
         /* ---------- Sections ---------- */
         .home main > section { border-top: 1px solid var(--line); }
+        @media screen {
+            .home main > section { content-visibility: auto; contain-intrinsic-size: auto 580px; }
+            .home main > #methode { contain-intrinsic-size: auto 1500px; }
+            .home main > section:target { content-visibility: visible; }
+        }
         .home main > section.band { background: var(--paper-2); border-bottom: 1px solid var(--line); }
         .sec-inner {
             max-width: 1120px;
@@ -455,7 +469,7 @@
 <body class="home">
     <a href="#contenu" class="skip-link">Zum Inhalt springen</a>
     <div id="stickyBar" class="sticky-bar" aria-hidden="true">
-        <img src="../assets/logo.png" alt="" class="sticky-logo" aria-hidden="true">
+        <img src="../assets/logo.png" width="56" height="56" alt="" class="sticky-logo" aria-hidden="true">
         <span class="sticky-title">TrustiScore</span>
         <a href="simulateur.html" class="sticky-cta">Simulator</a>
     </div>
@@ -463,21 +477,16 @@
     <header>
         <div class="hero-inner">
             <div class="topbar">
-                <a class="brand" href="index.html"><img src="../assets/logo.png" alt="TrustiScore-Logo"></a>
+                <a class="brand" href="index.html"><img src="../assets/logo.png" width="56" height="56" alt="TrustiScore-Logo"></a>
                 <nav><a href="applications">Apps</a><a href="/articles" hreflang="fr">Aktuelles und Ratgeber (FR)</a></nav>
                 <nav class="lang-switch" aria-label="Sprache"><a href="../index.html" hreflang="fr" lang="fr" title="Français">FR</a><a href="../en/index.html" hreflang="en" lang="en" title="English">EN</a><a href="index.html" hreflang="de" lang="de" title="Deutsch" aria-current="true">DE</a><a href="../es/index.html" hreflang="es" lang="es" title="Español">ES</a><a href="../it/index.html" hreflang="it" lang="it" title="Italiano">IT</a><a href="../nl/index.html" hreflang="nl" lang="nl" title="Nederlands">NL</a><a href="../pl/index.html" hreflang="pl" lang="pl" title="Polski">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt" title="Português">PT</a></nav>
             </div>
 
-            <div class="hello">Willkommen! Hier entschlüsseln wir digitale Souveränität – ganz einfach.</div>
-            <h1>TrustiScore</h1>
-            <p class="tagline">Holen Sie sich Ihre europäische digitale Souveränität zurück</p>
-
+            <div class="hello">TrustiScore</div>
+            <h1>Wie digital souverän sind Ihre Apps?</h1>
+            <p class="tagline">TrustiScore bewertet die digitale Souveränität von Apps von A bis E.</p>
             <div class="hero-pitch">
-                <p class="hero-promise">Nach dem Nutri-Score: der TrustiScore.</p>
-                <p>
-                    Eine Note von <strong>A bis E</strong>, die die digitale Souveränität einer App zusammenfasst:
-                    wo Ihre Daten liegen, wer rechtlich darauf zugreifen kann und was der Anbieter öffentlich dazu sagt.
-                </p>
+                <p>Erfahren Sie, wo Ihre Daten liegen, welche Gesetze gelten und welche Alternativen Sie haben.</p>
                 <p class="hero-avail">Hier ausprobieren:</p>
                 <div class="hero-actions">
                     <a href="https://app.trusti-score.eu" target="_blank" rel="noopener noreferrer" class="hero-primary btn btn-primary">Web-App</a>
@@ -488,6 +497,11 @@
                 <p class="playstore-note"><strong>Kostenlos für alle.</strong> Sie entwickeln Apps? <a href="simulateur.html">Testen Sie die Note Ihrer App</a>.</p>
             </div>
 
+            <div class="featured">
+                <h2>Beliebte Apps</h2>
+                <!-- popular-apps -->
+                <a class="catalog-total" href="applications">Alle App-Bewertungen ansehen</a>
+            </div>
             <div class="scale-block">
                 <h2>Die Notenskala</h2>
                 <ol class="scale" aria-label="Notenskala, von A (höchste Punktzahl) bis E (niedrigste Punktzahl)">
@@ -528,6 +542,12 @@
     </div>
 
     <main id="contenu" class="container">
+        <section class="latest">
+            <div class="sec-inner">
+                <h2>Aktuelle Artikel und Ratgeber (auf Französisch)</h2>
+                <!-- latest-articles -->
+            </div>
+        </section>
         <section id="probleme">
             <div class="sec-inner">
                 <h2>Warum gibt es TrustiScore?</h2>
@@ -876,7 +896,7 @@
                     <div class="cta-features">
                         <div class="cta-feature">
                             <h4>Sofortige Bewertungen</h4>
-                            <p>Sehen Sie die Noten von Tausenden Apps ein</p>
+                            <p>Alle App-Bewertungen ansehen</p>
                         </div>
                         <div class="cta-feature">
                             <h4>Alle Details</h4>
@@ -1002,7 +1022,7 @@
             });
         })();
     </script>
-    <script src="../assets/config-loader.js"></script>
+    <script defer src="../assets/config-loader.js"></script>
     <script>
         // Chargement de la configuration et initialisation.
         // Le HTML contient déjà une version complète des notes et des critères :
@@ -1011,7 +1031,6 @@
             try {
                 await trustiConfig.load();
 
-                trustiConfig.applyToHeader();
                 trustiConfig.applyToFooter();
 
                 generateGradeScale();
@@ -1053,7 +1072,7 @@
             });
         }
 
-        initHomepage();
+        document.addEventListener('DOMContentLoaded', initHomepage, { once: true });
 
         // Sticky bar
         (function() {

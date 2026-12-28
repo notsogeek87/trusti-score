@@ -553,5 +553,15 @@
  "Stability commitment: in version 1, no field is removed or renamed. New fields may appear.": "Compromiso de estabilidad: en la versión 1 no se elimina ni se renombra ningún campo. Pueden aparecer campos nuevos.",
  "A question, an idea, a bug?": "¿Una pregunta, una idea, un error?",
  "Let's talk on Matrix": "Hablemos en Matrix",
-  "News and guides (FR)": "Noticias y guías (FR)"
+ "News and guides (FR)": "Noticias y guías (FR)",
+ "Digital sovereignty ratings for apps | TrustiScore": "Soberanía digital de las aplicaciones | TrustiScore",
+ "Digital sovereignty ratings for apps. Find out where your data is hosted, which laws apply and what alternatives you can choose.": "Soberanía digital de las aplicaciones. Descubre dónde se alojan tus datos, qué leyes se aplican y qué alternativas puedes elegir.",
+ "How digitally sovereign are your apps?": "¿Qué soberanía digital ofrecen tus aplicaciones?",
+ "TrustiScore rates the digital sovereignty of apps from A to E.": "TrustiScore evalúa la soberanía digital de las aplicaciones de la A a la E.",
+ "Find out where your data is hosted, which laws apply and what alternatives you can choose.": "Descubre dónde se alojan tus datos, qué leyes se aplican y qué alternativas puedes elegir.",
+ "Popular apps": "Aplicaciones populares",
+ "Latest articles and guides (in French)": "Artículos y guías recientes (en francés)",
+ "Explore all app ratings": "Consulta todas las calificaciones",
+ "Apps": "Aplicaciones",
+ "Excerpt from the Signal search response (selected fields):": "Extracto de la respuesta a la búsqueda de Signal (campos seleccionados):"
 }

@@ -20,9 +20,9 @@ const FETCH_TIMEOUT = 20000;
 const T = {
     fr: {
         home: 'Accueil', list: 'Applications notées', prefix: '',
-        titleApp: (n, g) => `${n} : note TrustiScore ${g} - données, RGPD, alternatives`,
+        titleApp: (n, g) => `${n} – Données et alternatives | TrustiScore ${g}`,
+        pending: 'Note provisoire', details: 'Découvrez les critères de souveraineté numérique, les sources et les alternatives.',
         h1App: (n) => `${n}`, sub: (g) => `Souveraineté numérique notée ${g}`,
-        descFallback: (n, g, s) => `${n} obtient la note ${g} (${s}/100) au TrustiScore : où sont les données, qui peut y accéder, et quelles alternatives européennes choisir.`,
         score: 'Score', outOf: 'sur 100', assessed: 'Évaluée le', provisional: 'Évaluation provisoire : certains points restent à confirmer.',
         range: (a, b) => `Selon ces points, le score pourrait aller de ${a} à ${b}.`,
         facts: 'En bref', developer: 'Éditeur', category: 'Catégorie', european: 'Éditeur européen', openSource: 'Open source', license: 'Licence', website: 'Site officiel',
@@ -42,9 +42,9 @@ const T = {
     },
     en: {
         home: 'Home', list: 'Rated apps', prefix: 'en/',
-        titleApp: (n, g) => `${n}: TrustiScore grade ${g} - data, GDPR, alternatives`,
+        titleApp: (n, g) => `${n} – Data and alternatives | TrustiScore ${g}`,
+        pending: 'Provisional grade', details: 'Explore digital sovereignty criteria, sources and alternatives.',
         h1App: (n) => `${n}`, sub: (g) => `Digital sovereignty graded ${g}`,
-        descFallback: (n, g, s) => `${n} gets grade ${g} (${s}/100) on TrustiScore: where the data lives, who can access it, and which European alternatives to choose.`,
         score: 'Score', outOf: 'out of 100', assessed: 'Assessed on', provisional: 'Provisional assessment: some points are still to be confirmed.',
         range: (a, b) => `Depending on these points, the score could range from ${a} to ${b}.`,
         facts: 'At a glance', developer: 'Publisher', category: 'Category', european: 'European publisher', openSource: 'Open source', license: 'Licence', website: 'Official website',
@@ -64,9 +64,9 @@ const T = {
     },
     de: {
         home: 'Startseite', list: 'Bewertete Apps', prefix: 'de/',
-        titleApp: (n, g) => `${n}: TrustiScore-Note ${g} - Daten, DSGVO, Alternativen`,
+        titleApp: (n, g) => `${n} – Daten und Alternativen | TrustiScore ${g}`,
+        pending: 'Vorläufige Note', details: 'Erfahren Sie mehr über digitale Souveränität, Quellen und Alternativen.',
         h1App: (n) => `${n}`, sub: (g) => `Digitale Souveränität: Note ${g}`,
-        descFallback: (n, g, s) => `${n} erhält die TrustiScore-Note ${g} (${s}/100): wo die Daten liegen, wer darauf zugreifen kann und welche europäischen Alternativen es gibt.`,
         score: 'Punktzahl', outOf: 'von 100', assessed: 'Bewertet am', provisional: 'Vorläufige Bewertung: Einige Punkte sind noch zu bestätigen.',
         range: (a, b) => `Je nach diesen Punkten könnte die Punktzahl zwischen ${a} und ${b} liegen.`,
         facts: 'Auf einen Blick', developer: 'Anbieter', category: 'Kategorie', european: 'Europäischer Anbieter', openSource: 'Open Source', license: 'Lizenz', website: 'Offizielle Website',
@@ -86,9 +86,9 @@ const T = {
     },
     es: {
         home: 'Inicio', list: 'Aplicaciones evaluadas', prefix: 'es/',
-        titleApp: (n, g) => `${n}: nota TrustiScore ${g} - datos, RGPD, alternativas`,
+        titleApp: (n, g) => `${n} – Datos y alternativas | TrustiScore ${g}`,
+        pending: 'Nota provisional', details: 'Consulta los criterios de soberanía digital, las fuentes y las alternativas.',
         h1App: (n) => `${n}`, sub: (g) => `Soberanía digital con nota ${g}`,
-        descFallback: (n, g, s) => `${n} obtiene la nota ${g} (${s}/100) en el TrustiScore: dónde están los datos, quién puede acceder a ellos y qué alternativas europeas elegir.`,
         score: 'Puntuación', outOf: 'sobre 100', assessed: 'Evaluada el', provisional: 'Evaluación provisional: algunos puntos están por confirmar.',
         range: (a, b) => `Según estos puntos, la puntuación podría ir de ${a} a ${b}.`,
         facts: 'De un vistazo', developer: 'Editor', category: 'Categoría', european: 'Editor europeo', openSource: 'Código abierto', license: 'Licencia', website: 'Sitio oficial',
@@ -108,9 +108,9 @@ const T = {
     },
     it: {
         home: 'Home', list: 'App valutate', prefix: 'it/',
-        titleApp: (n, g) => `${n}: voto TrustiScore ${g} - dati, GDPR, alternative`,
+        titleApp: (n, g) => `${n} – Dati e alternative | TrustiScore ${g}`,
+        pending: 'Voto provvisorio', details: 'Scopri i criteri di sovranità digitale, le fonti e le alternative.',
         h1App: (n) => `${n}`, sub: (g) => `Sovranità digitale: voto ${g}`,
-        descFallback: (n, g, s) => `${n} ottiene il voto ${g} (${s}/100) nel TrustiScore: dove sono i dati, chi può accedervi e quali alternative europee scegliere.`,
         score: 'Punteggio', outOf: 'su 100', assessed: 'Valutata il', provisional: 'Valutazione provvisoria: alcuni punti restano da confermare.',
         range: (a, b) => `A seconda di questi punti, il punteggio potrebbe andare da ${a} a ${b}.`,
         facts: 'In breve', developer: 'Editore', category: 'Categoria', european: 'Editore europeo', openSource: 'Open source', license: 'Licenza', website: 'Sito ufficiale',
@@ -130,9 +130,9 @@ const T = {
     },
     nl: {
         home: 'Home', list: 'Beoordeelde apps', prefix: 'nl/',
-        titleApp: (n, g) => `${n}: TrustiScore ${g} - gegevens, AVG, alternatieven`,
+        titleApp: (n, g) => `${n} – Gegevens en alternatieven | TrustiScore ${g}`,
+        pending: 'Voorlopige score', details: 'Bekijk de criteria voor digitale soevereiniteit, bronnen en alternatieven.',
         h1App: (n) => `${n}`, sub: (g) => `Digitale soevereiniteit: score ${g}`,
-        descFallback: (n, g, s) => `${n} krijgt score ${g} (${s}/100) in de TrustiScore: waar de gegevens staan, wie erbij kan en welke Europese alternatieven er zijn.`,
         score: 'Score', outOf: 'op 100', assessed: 'Beoordeeld op', provisional: 'Voorlopige beoordeling: sommige punten moeten nog bevestigd worden.',
         range: (a, b) => `Afhankelijk van deze punten kan de score tussen ${a} en ${b} liggen.`,
         facts: 'In het kort', developer: 'Uitgever', category: 'Categorie', european: 'Europese uitgever', openSource: 'Open source', license: 'Licentie', website: 'Officiële website',
@@ -152,9 +152,9 @@ const T = {
     },
     pl: {
         home: 'Strona główna', list: 'Ocenione aplikacje', prefix: 'pl/',
-        titleApp: (n, g) => `${n}: ocena TrustiScore ${g} - dane, RODO, alternatywy`,
+        titleApp: (n, g) => `${n} – Dane i alternatywy | TrustiScore ${g}`,
+        pending: 'Ocena wstępna', details: 'Poznaj kryteria suwerenności cyfrowej, źródła i alternatywy.',
         h1App: (n) => `${n}`, sub: (g) => `Suwerenność cyfrowa: ocena ${g}`,
-        descFallback: (n, g, s) => `${n} otrzymuje ocenę ${g} (${s}/100) w TrustiScore: gdzie są dane, kto ma do nich dostęp i jakie europejskie alternatywy wybrać.`,
         score: 'Wynik', outOf: 'na 100', assessed: 'Oceniono', provisional: 'Ocena tymczasowa: niektóre punkty wymagają jeszcze potwierdzenia.',
         range: (a, b) => `Zależnie od tych punktów wynik mógłby wynieść od ${a} do ${b}.`,
         facts: 'W skrócie', developer: 'Wydawca', category: 'Kategoria', european: 'Europejski wydawca', openSource: 'Open source', license: 'Licencja', website: 'Oficjalna strona',
@@ -174,9 +174,9 @@ const T = {
     },
     pt: {
         home: 'Início', list: 'Aplicações avaliadas', prefix: 'pt/',
-        titleApp: (n, g) => `${n}: nota TrustiScore ${g} - dados, RGPD, alternativas`,
+        titleApp: (n, g) => `${n} – Dados e alternativas | TrustiScore ${g}`,
+        pending: 'Nota provisória', details: 'Consulte os critérios de soberania digital, as fontes e as alternativas.',
         h1App: (n) => `${n}`, sub: (g) => `Soberania digital com nota ${g}`,
-        descFallback: (n, g, s) => `${n} obtém a nota ${g} (${s}/100) no TrustiScore: onde estão os dados, quem lhes pode aceder e que alternativas europeias escolher.`,
         score: 'Pontuação', outOf: 'em 100', assessed: 'Avaliada a', provisional: 'Avaliação provisória: alguns pontos ainda estão por confirmar.',
         range: (a, b) => `Consoante estes pontos, a pontuação poderia ir de ${a} a ${b}.`,
         facts: 'Em resumo', developer: 'Editor', category: 'Categoria', european: 'Editor europeu', openSource: 'Código aberto', license: 'Licença', website: 'Site oficial',
@@ -252,9 +252,9 @@ export function buildSlugs(apps) {
     return { bySlug, byId };
 }
 
-async function getJson(url) {
+async function getJson(url, timeout = FETCH_TIMEOUT) {
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT);
+    const timer = setTimeout(() => ctrl.abort(), timeout);
     try {
         const r = await fetch(url, { signal: ctrl.signal, headers: { accept: 'application/json', 'user-agent': 'trusti-score-site' } });
         if (!r.ok) throw new Error(`HTTP ${r.status} sur ${url}`);
@@ -355,10 +355,10 @@ async function data() {
     return store || loading;
 }
 
-const altCache = new Map();   // `${id}:${lang}` → { at, ids }
+const altCache = new Map();   // Les identifiants sont communs aux huit langues.
 let altWindow = { start: 0, count: 0 };
 async function alternatives(s, id, lang) {
-    const key = `${id}:${lang}`;
+    const key = id;
     const hit = altCache.get(key);
     if (hit && Date.now() - hit.at < ALT_TTL) return hit.ids;
     const now = Date.now();
@@ -367,7 +367,7 @@ async function alternatives(s, id, lang) {
     if (altWindow.count < ALT_CALLS_PER_MIN) {
         altWindow.count++;
         try {
-            const j = await getJson(`${API}/apps/${encodeURIComponent(id)}/alternatives?lang=${lang}`);
+            const j = await getJson(`${API}/apps/${encodeURIComponent(id)}/alternatives?lang=${lang}`, 1800);
             if (Array.isArray(j.data)) {
                 const ids = j.data.map(a => String(a.id)).filter(x => s.apps.fr.has(x)).slice(0, 8);
                 altCache.set(key, { at: now, ids });
@@ -419,6 +419,7 @@ const STYLE = `
     .crit h3 { margin: 0 0 4px; font-size: 1.05rem; } .crit .lvl { margin: 0 0 6px; color: var(--ink-2); }
     .pts { display: inline-block; min-width: 3.2em; font-weight: 800; }
     .crit ul { margin: 6px 0 0; padding-left: 1.2em; font-size: .9rem; } .crit li { overflow-wrap: anywhere; }
+    .app-list li { content-visibility: auto; contain-intrinsic-size: auto 70px; }
     .alts, .app-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
     .alts a, .app-list a { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-2); color: var(--ink); text-decoration: none; min-height: 48px; }
     .alts a:hover, .app-list a:hover { border-color: var(--accent); }
@@ -495,7 +496,7 @@ ${main}
 }
 
 const badge = (g, cls = '') => `<span class="grade ${cls} badge-${g.toLowerCase()}">${g}</span>`;
-const icon = (a, size = 64, cls = 'app-icon') => (safeUrl(a.icon) ? `<img class="${cls}" src="${esc(a.icon)}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '');
+const icon = (a, size = 64, cls = 'app-icon') => (safeUrl(a.icon) ? `<img class="${cls}" src="${esc(a.icon)}" alt="" width="${size}" height="${size}" loading="${size === 64 ? 'eager' : 'lazy'}" decoding="async" referrerpolicy="no-referrer">` : '');
 
 const reading = new Map([
     ...['gmail', 'proton-mail', 'infomaniak-mail', 'mailo'].map(slug =>
@@ -515,11 +516,19 @@ function renderApp(s, id, lang, altIds, labels, robots) {
     const d = a.assessmentDetail || {};
     const score = d.score ?? a.assessment?.score;
     const name = decode(fr.name);
-    const shortName = decode(String(fr.name).split(/\s[-–—|]\s|:/)[0]).trim() || name;
+    const shortName = brandNames.get(slug) || decode(String(fr.name).split(/\s[-–—|]\s|:/)[0]).trim() || name;
     const summary = decode(d.summary || '');
-    const description = clip(summary || (Number.isFinite(score) ? t.descFallback(shortName, a.grade, score) : t.titleApp(shortName, a.grade)), 158);
+    const rating = Number.isFinite(score) ? `${a.grade} (${score}/100)` : a.grade;
+    const status = d.provisional || a.assessment?.provisional ? t.pending : 'TrustiScore';
     const pathRel = `applications/${slug}`;
     const L = labels[lang] || {};
+    const intro = `${shortName} — ${status} ${rating}.`;
+    const details = (d.criteria || []).filter(c => !c.provisional && Number.isFinite(c.points) && L[c.key]);
+    const location = details.find(c => c.key === 'localisation');
+    const fact = location ? `${L[location.key].name} ${location.points}/4.`
+        : a.developer ? `${t.developer} · ${clip(a.developer, 32)}.` : '';
+    const description = [intro, fact, t.details].filter(Boolean).join(' ');
+    const snippet = description.length <= 160 ? description : clip(`${intro} ${t.details}`, 160);
 
     const stores = [['playStore', 'Google Play'], ['appStore', 'App Store'], ['fDroid', 'F-Droid'], ['github', 'GitHub']]
         .filter(([k]) => safeUrl(a.links?.[k])).map(([k, n]) => `<a href="${esc(a.links[k])}" rel="nofollow noopener noreferrer" target="_blank">${n}</a>`).join(' · ');
@@ -606,17 +615,27 @@ ${crits}
         '@context': 'https://schema.org',
         '@graph': [
             {
-                '@type': 'SoftwareApplication', name, url: `${SITE}/${T[lang].prefix}${pathRel}`,
+                '@type': 'SoftwareApplication', name: shortName, description: snippet,
+                ...(name !== shortName ? { alternateName: name } : {}),
+                '@id': pageUrl(lang, pathRel) + '#app', url: `${SITE}/${T[lang].prefix}${pathRel}`,
                 ...(a.developer ? { author: { '@type': 'Organization', name: decode(a.developer) } } : {}),
                 ...(safeUrl(a.icon) ? { image: a.icon } : {}),
                 ...(a.links?.playStore || a.links?.appStore ? { operatingSystem: [a.links?.playStore && 'Android', a.links?.appStore && 'iOS'].filter(Boolean).join(', ') } : {}),
                 review: Number.isFinite(score) ? {
+                    inLanguage: lang,
                     '@type': 'Review',
                     author: { '@type': 'Organization', name: 'TrustiScore', url: `${SITE}/` },
                     ...(d.assessedAt ? { datePublished: d.assessedAt } : {}),
                     reviewBody: summary || undefined,
                     reviewRating: { '@type': 'Rating', ratingValue: score, bestRating: 100, worstRating: 0 },
                 } : undefined,
+            },
+            {
+                '@type': 'WebPage', url: pageUrl(lang, pathRel), inLanguage: lang,
+                name: t.titleApp(shortName, a.grade), description: snippet,
+                isPartOf: { '@id': SITE + '/#website' },
+                mainEntity: { '@id': pageUrl(lang, pathRel) + '#app' },
+                publisher: { '@id': SITE + '/#org', '@type': 'Organization', name: 'TrustiScore', url: SITE + '/' },
             },
             {
                 '@type': 'BreadcrumbList', itemListElement: [
@@ -628,7 +647,7 @@ ${crits}
         ],
     };
     const og = `${SITE}/assets/og-image${lang === 'fr' ? '' : `-${lang}`}.png`;
-    return layout({ lang, title: t.titleApp(shortName, a.grade), description, canonicalPath: `${T[lang].prefix}${pathRel}`, alternatesPath: pathRel, robots, ogImage: og, jsonLd, header, main });
+    return layout({ lang, title: t.titleApp(shortName, a.grade), description: snippet, canonicalPath: `${T[lang].prefix}${pathRel}`, alternatesPath: pathRel, robots, ogImage: og, jsonLd, header, main });
 }
 
 function renderList(s, lang, robots) {
@@ -661,7 +680,7 @@ ${groups}`;
     <script>document.addEventListener('DOMContentLoaded',function(){var f=document.getElementById('flt');if(!f)return;f.addEventListener('input',function(){var q=f.value.trim().toLowerCase();document.querySelectorAll('.app-list a').forEach(function(a){a.parentNode.hidden=q&&a.getAttribute('data-n').indexOf(q)<0;});});});</script>`;
     const jsonLd = {
         '@context': 'https://schema.org', '@type': 'CollectionPage', name: t.listH1, url: pageUrl(lang, 'applications'), inLanguage: lang,
-        isPartOf: { '@type': 'WebSite', name: 'TrustiScore', url: `${SITE}/` },
+        isPartOf: { '@id': SITE + '/#website', '@type': 'WebSite', name: 'TrustiScore', url: `${SITE}/` },
         mainEntity: { '@type': 'ItemList', numberOfItems: n },
     };
     const og = `${SITE}/assets/og-image${lang === 'fr' ? '' : `-${lang}`}.png`;
@@ -684,6 +703,59 @@ ${apps.map((a) => entry(`applications/${s.slugs.byId.get(String(a.id))}`, day(la
 }
 
 // ---------------------------------------------------------------- routes
+// Sélection éditoriale parmi les dix premiers du classement de popularité Trusti.
+// Seuls les identifiants présents dans le catalogue public sont affichés.
+const featured = [
+    ['whatsapp', 'WhatsApp'], ['google-chrome', 'Google Chrome'], ['facebook', 'Facebook'],
+    ['youtube', 'YouTube'], ['instagram', 'Instagram'], ['gmail', 'Gmail'], ['chatgpt', 'ChatGPT'],
+];
+const brandNames = new Map(featured);
+
+function latestArticles(publicDir) {
+    const file = path.join(publicDir, 'articles/index.html');
+    if (!fs.existsSync(file)) return [];
+    const cards = fs.readFileSync(file, 'utf8').matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g);
+    const articles = [];
+    for (const [, card] of cards) {
+        const date = card.match(/<time datetime="(\d{4}-\d\d-\d\d)"/)?.[1];
+        const link = card.match(/<h2>\s*<a href="(\/articles\/[a-z0-9-]+)">([^<]+)<\/a>/);
+        if (date && link) articles.push({ date, url: link[1], title: link[2] });
+    }
+    return articles.sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+}
+
+function mountHomes(app, publicDir, send) {
+    const articles = latestArticles(publicDir);
+    for (const lang of LANGS) {
+        const file = path.join(publicDir, T[lang].prefix, 'index.html');
+        if (!fs.existsSync(file)) continue;
+        const news = articles.map(({ date, url, title }) => {
+            const day = new Date(date).toLocaleDateString(LOCALE[lang], { dateStyle: 'medium', timeZone: 'UTC' });
+            return `<li><a href="${url}" hreflang="fr"><time datetime="${date}">${day}</time><span lang="fr">${esc(title)}</span></a></li>`;
+        }).join('');
+        const itemList = {
+            '@context': 'https://schema.org', '@type': 'ItemList',
+            itemListElement: articles.map((article, i) => ({
+                '@type': 'ListItem', position: i + 1, name: decode(article.title), url: SITE + article.url,
+            })),
+        };
+        const template = fs.readFileSync(file, 'utf8')
+            .replace('<!-- latest-articles -->', () => `<ul>${news}</ul>`)
+            .replace('</head>', () => `<script type="application/ld+json">${JSON.stringify(itemList).replace(/</g, '\\u003c')}</script>\n</head>`);
+        const home = abs(lang);
+        app.get(home, (req, res, next) => {
+            if (req.path !== home) return next(); // laisser express.static gérer /en → /en/
+            void data();
+            const links = featured.filter(([slug]) => store?.slugs.bySlug.has(slug))
+                .map(([slug, name]) => `<li><a href="${abs(lang, 'applications/' + slug)}">${name}</a></li>`).join('');
+            const count = store ? ` (${store.list.length})` : '';
+            const html = template.replace('<!-- popular-apps -->', `<ul>${links}</ul>`)
+                .replace(/(<a class="catalog-total"[^>]*>[^<]+)<\/a>/, `$1${count}</a>`);
+            send(res, html, store ? PAGE_MAX_AGE : 10);
+        });
+    }
+}
+
 function redirectCanonical(req, res, target) {
     const query = req.originalUrl.indexOf('?');
     return res.redirect(301, target + (query < 0 ? '' : req.originalUrl.slice(query)));
@@ -724,6 +796,8 @@ export function mountAppPages(app, publicDir) {
     // Chargement initial en arrière-plan, sans bloquer le démarrage.
     data().catch(() => {});
     setInterval(() => { poll(); }, POLL_EVERY).unref();
+
+    mountHomes(app, publicDir, send);
 
     // Seules les pages publiques du sitemap ont des alias HTML à normaliser.
     const sitemap = path.join(publicDir, 'sitemap.xml');

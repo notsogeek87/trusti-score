@@ -46,6 +46,18 @@ try {
         assert.equal(response.status, 301, alias);
         assert.equal(response.headers.get('location'), target + '?src=site&lang=fr');
     }
+    const metadata = new Map();
+    for (const lang of exportsByLang.keys()) {
+        const base = lang === 'fr' ? '/' : '/' + lang + '/';
+        const home = await (await get(base)).text();
+        assert(home.includes('(' + byId.size + ')</a>'), base);
+        assert(home.includes('href="' + base + 'applications/gmail"'), base);
+        assert.equal((home.match(/<time datetime=/g) || []).length, 3, base);
+        assert(!home.includes('trustiConfig.applyToHeader()'), base);
+        const page = JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'].find(o => o['@type'] === 'WebPage');
+        assert.equal(page.name, home.match(/<title>(.*?)<\/title>/)[1], base);
+        metadata.set(base, { titles: new Set(), descriptions: new Set() });
+    }
     const xml = await (await get('/sitemap-applications.xml')).text();
     const urls = new Set([...xml.matchAll(/<loc>https:\/\/trusti-score.eu([^<]+)<\/loc>/g)].map(m => m[1]));
     assert.equal(urls.size, (byId.size + 1) * 8);
@@ -57,6 +69,21 @@ try {
         assert.equal(response.status, 200, path);
         const html = await response.text();
         assert(html.includes('rel="canonical" href="https://trusti-score.eu' + path + '"'), path);
+        if (path.includes('/applications/')) {
+            const base = path.split('applications/')[0];
+            const { titles, descriptions } = metadata.get(base);
+            const title = html.match(/<title>(.*?)<\/title>/)[1];
+            const desc = html.match(/<meta name="description" content="([^"]+)"/)[1];
+            assert(!titles.has(title), title);
+            assert(!descriptions.has(desc), desc);
+            assert(!/undefined|\bnull\b/.test(desc), desc);
+            titles.add(title);
+            descriptions.add(desc);
+            const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'];
+            const page = graph.find(o => o['@type'] === 'WebPage');
+            assert.equal(page.mainEntity['@id'], graph[0]['@id']);
+            assert.equal(page.url, 'https://trusti-score.eu' + path);
+        }
         if (path === '/applications/gmail') assert(html.includes('href="/articles/quitter-gmail-sans-perdre-ses-mails"'));
         if (path === '/applications/google-drive') assert(html.includes('href="/articles/sauvegarder-google-drive"'));
         for (const [,link] of html.matchAll(/href="(\/(?:[a-z]{2}\/)?(?:applications|categories|alternatives|comparatifs|migrations)[^"]*)"/g)) assert(urls.has(link), link);

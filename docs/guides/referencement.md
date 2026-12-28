@@ -8,6 +8,14 @@ Périmètre : le site vitrine (ce dépôt). L'app web `app.trusti-score.eu` rest
 
 Les pages publiques des huit langues sont ouvertes à l’indexation. Voir AGENTS.md et lancer `node scripts/check-seo.mjs`. Le tableau ci-dessous décrit la situation historique.
 
+### Contrôles de publication
+
+L’accueil de chaque langue est rendu côté serveur avec le nombre de fiches du catalogue courant. La sélection populaire est éditoriale. Les trois derniers articles proviennent des cartes datées de la rubrique française. Conserver les marqueurs HTML des accueils et le format des cartes. Les boutons de migration et de consultation des alternatives utilisent les liens de Trusti.
+
+Après un changement du générateur, exécuter `node scripts/check-discovery.mjs /chemin/fr.json /chemin` avec les huit exports de même génération. Les titres et descriptions doivent être distincts dans chaque langue.
+
+Contrôler les déclarations de robots.txt et les deux sitemaps publics. Dans les propriétés autorisées de Google Search Console et Bing Webmaster Tools, vérifier pour chacun la dernière lecture, les erreurs et le nombre de pages découvertes. Les URL de l’application interactive ne sont pas à soumettre. La présence d’un sitemap public ne prouve ni sa soumission ni l’indexation des pages.
+
 ## État au moment de l'audit
 
 | # | Constat | Gravité | Statut |
@@ -68,16 +76,16 @@ Une page par application notée, dans les 3 langues, générée par le serveur d
 | `/applications/<slug>` (et `/en/…`, `/de/…`) | Note, score, résumé, les 5 critères avec justification et sources, alternatives mieux notées, liens stores et app |
 | `/sitemap-applications.xml` | Toutes les fiches (avec `hreflang`), déclaré dans `robots.txt` |
 
-- **Données** : export complet de l'API ouverte (`/api/v1/export`, 3 langues), rechargé toutes
-  les heures (3 exports/h sur les 20 autorisés). Si l'API tombe, les dernières données restent servies.
+- **Données** : export complet de l'API ouverte (`/api/v1/export`, 8 langues), rechargé toutes
+  les heures (8 exports/h sur les 20 autorisés). Si l'API tombe, les dernières données restent servies.
 - **Mise à jour rapide** : toutes les 5 min (`APP_PAGES_POLL_SECONDS`), le serveur relit la liste
   légère (`/api/v1/apps`, 6 appels) et compare note, score, date d'évaluation et nom de chaque app.
-  Jusqu'à 5 apps modifiées : seules leurs fiches sont rechargées. Au-delà, ou si des apps sont
-  ajoutées ou retirées : export complet (au plus toutes les 15 min). Une note changée en base est
+  Jusqu'à 2 apps modifiées : seules leurs fiches sont rechargées. Au-delà, ou si des apps sont
+  ajoutées ou retirées : export complet (au plus toutes les 30 min). Une note changée en base est
   visible sur le site en **~5 à 10 min** (cache navigateur des fiches : 5 min). Un texte de critère
   modifié sans changement de note suit au rechargement horaire.
 - **Alternatives** : `/api/v1/apps/<id>/alternatives`, cache 6 h, 30 appels/min au plus ; au-delà ou en
-  cas d'échec, repli sur les apps de la même catégorie mieux notées.
+  cas d'échec, réutilisation des identifiants en cache ou lien vers Trusti.
 - **Adresses** : l'identifiant s'il est lisible (`tiktok`, `vinted`), sinon le nom (`whatsapp`,
   `proton-mail`). L'ancien identifiant numérique redirige en 301 vers l'adresse lisible.
   Attention : renommer une app change son adresse si son identifiant n'est pas lisible.

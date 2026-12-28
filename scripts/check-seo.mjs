@@ -6,6 +6,13 @@ const root = 'https://trusti-score.eu/';
 const sitemap = read('sitemap.xml');
 const listing = read('articles/index.html');
 const urls = new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]));
+const robots = read('robots.txt');
+for (const name of ['sitemap.xml', 'sitemap-applications.xml']) {
+    assert(robots.includes('Sitemap: ' + root + name), name);
+}
+assert.equal(urls.size, [...sitemap.matchAll(/<loc>/g)].length);
+for (const url of urls) assert(url.startsWith(root) && !url.includes('.html'), url);
+
 function check(file, slug) {
     const html = read(file);
     const url = root + slug;
@@ -17,6 +24,9 @@ function check(file, slug) {
     return html;
 }
 for (const prefix of ['', 'de/', 'en/', 'es/', 'it/', 'nl/', 'pl/', 'pt/']) {
+    const home = read(prefix + 'index.html');
+    assert(home.includes('<!-- popular-apps -->') && home.includes('<!-- latest-articles -->'));
+    assert.doesNotMatch(home, /<h1>TrustiScore<\/h1>|trustiConfig\.applyToHeader/);
     for (const page of ['index','simulateur','developpeurs','mentions-legales','confidentialite'])
         check(prefix + page + '.html', prefix + (page === 'index' ? '' : page));
     for (const page of ['liens','presentation'])
