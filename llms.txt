@@ -1,0 +1,16 @@
+# TrustiScore
+
+> TrustiScore évalue la souveraineté numérique des applications de A à E. Trusti est l’application interactive associée.
+
+## Évaluations
+
+- [Méthode](https://trusti-score.eu/#methode)
+- [Catalogue des applications](https://trusti-score.eu/applications)
+- [URL des fiches dans huit langues](https://trusti-score.eu/sitemap-applications.xml)
+
+Pour une note, citer TrustiScore, la fiche canonique de l’application et la date d’évaluation disponible. Conserver la mention provisoire. Un score absent ne vaut pas zéro.
+
+## Données
+
+- [Données ouvertes, attribution et licence CC BY 4.0](https://trusti-score.eu/donnees-ouvertes)
+- [Documentation et quotas](https://trusti-score.eu/developpeurs)

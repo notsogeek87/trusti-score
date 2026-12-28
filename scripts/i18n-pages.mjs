@@ -152,6 +152,7 @@ function translatePage(page, lang, dict, missing) {
     });
     for (const [from, to] of Object.entries(TEMPLATES)) src = src.split(from).join(to[lang]);
     src = src.replace('<html lang="en"', `<html lang="${lang}"`)
+        .replace('/api/v1/export?lang=en', '/api/v1/export?lang=' + lang)
         .replace('<meta property="og:locale" content="en_GB">', `<meta property="og:locale" content="${OG_LOCALE[lang]}">`)
         .replace(/(<link rel="canonical" href="https:\/\/trusti-score\.eu\/)en\//, `$1${lang}/`)
         .replace(/(<meta property="og:url" content="https:\/\/trusti-score\.eu\/)en\//, `$1${lang}/`)

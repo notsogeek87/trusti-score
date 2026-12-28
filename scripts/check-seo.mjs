@@ -45,4 +45,15 @@ for (const name of readdirSync('articles').filter(n => n.endsWith('.html') && n 
     assert(html.includes('datetime="' + article.datePublished + '"'), name + ' date');
     assert.match(html, /<h2>Sources[^<]*<\/h2>[\s\S]*?href="https:\/\//, name);
 }
-console.log('SEO OK · pages publiques, exclusions et articles');
+const dataPage = check('donnees-ouvertes.html', 'donnees-ouvertes');
+const dataset = JSON.parse(dataPage.match(/application\/ld\+json">(.+?)<\/script>/)[1]);
+assert.equal(dataset['@type'], 'Dataset');
+assert.equal(dataset['@id'], root + 'donnees-ouvertes#dataset');
+assert(read('llms.txt').includes(dataset.url));
+for (const lang of ['fr','en','de','es','it','nl','pl','pt']) {
+    const endpoint = 'https://api.trusti-score.eu/api/v1/export?lang=' + lang;
+    assert(dataset.distribution.some(d => d.inLanguage === lang && d.contentUrl === endpoint));
+    assert(dataPage.includes('href="' + endpoint + '"'));
+    assert(read((lang === 'fr' ? '' : lang + '/') + 'developpeurs.html').includes(endpoint));
+}
+console.log('SEO OK · pages publiques, exclusions, articles et données ouvertes');

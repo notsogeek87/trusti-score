@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <meta name="description" content="Téléchargez les évaluations de souveraineté numérique des applications en JSON et consultez les conditions de réutilisation et de citation de TrustiScore.">
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="canonical" href="https://trusti-score.eu/donnees-ouvertes">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TrustiScore">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Données ouvertes - TrustiScore">
+    <meta property="og:description" content="Téléchargez les évaluations de souveraineté numérique des applications en JSON et consultez les conditions de réutilisation et de citation de TrustiScore.">
+    <meta property="og:url" content="https://trusti-score.eu/donnees-ouvertes">
+    <meta property="og:image" content="https://trusti-score.eu/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="TrustiScore : la souveraineté numérique des applications, notée de A à E">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Évaluations de souveraineté numérique des applications","url":"https://trusti-score.eu/donnees-ouvertes","description":"Téléchargez les évaluations de souveraineté numérique des applications en JSON et consultez les conditions de réutilisation et de citation de TrustiScore.","inLanguage":["fr","en","de","es","it","nl","pl","pt"],"license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"TrustiScore","url":"https://trusti-score.eu/"},"keywords":["digital sovereignty","GDPR","apps","privacy"],"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://api.trusti-score.eu/api/v1/export?lang=fr","inLanguage":"fr"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://api.trusti-score.eu/api/v1/export?lang=en","inLanguage":"en"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://api.trusti-score.eu/api/v1/export?lang=de","inLanguage":"de"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://api.trusti-score.eu/api/v1/export?lang=es","inLanguage":"es"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://api.trusti-score.eu/api/v1/export?lang=it","inLanguage":"it"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://api.trusti-score.eu/api/v1/export?lang=nl","inLanguage":"nl"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://api.trusti-score.eu/api/v1/export?lang=pl","inLanguage":"pl"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://api.trusti-score.eu/api/v1/export?lang=pt","inLanguage":"pt"}],"@id":"https://trusti-score.eu/donnees-ouvertes#dataset"}</script>
+    <title>Données ouvertes - TrustiScore</title>
+    <link rel="stylesheet" href="assets/trusti.css">
+    <script defer src="https://stats.trusti-score.eu/script.js" data-website-id="24fd6658-d4a6-4fd6-9fc6-410264c3a02c" data-domains="trusti-score.eu"></script>
+</head>
+<body>
+    <a href="#contenu" class="skip-link">Aller au contenu</a>
+    <header>
+        <img src="assets/logo.png" alt="Logo TrustiScore">
+        <h1>Données ouvertes</h1>
+        <p>Évaluations de souveraineté numérique des applications</p>
+        <a href="/" class="nav-link">&larr; Retour à l'accueil</a>
+    </header>
+    <main id="contenu">
+        <section>
+            <h2>Télécharger les évaluations</h2>
+            <p>Chaque fichier JSON contient le catalogue, les notes de A à E, le détail des critères et les sources disponibles. L’accès est gratuit et sans clé.</p>
+            <ul>
+                <li><a href="https://api.trusti-score.eu/api/v1/export?lang=fr" hreflang="fr">Français (JSON)</a></li>
+                <li><a href="https://api.trusti-score.eu/api/v1/export?lang=en" hreflang="en">English (JSON)</a></li>
+                <li><a href="https://api.trusti-score.eu/api/v1/export?lang=de" hreflang="de">Deutsch (JSON)</a></li>
+                <li><a href="https://api.trusti-score.eu/api/v1/export?lang=es" hreflang="es">Español (JSON)</a></li>
+                <li><a href="https://api.trusti-score.eu/api/v1/export?lang=it" hreflang="it">Italiano (JSON)</a></li>
+                <li><a href="https://api.trusti-score.eu/api/v1/export?lang=nl" hreflang="nl">Nederlands (JSON)</a></li>
+                <li><a href="https://api.trusti-score.eu/api/v1/export?lang=pl" hreflang="pl">Polski (JSON)</a></li>
+                <li><a href="https://api.trusti-score.eu/api/v1/export?lang=pt" hreflang="pt">Português (JSON)</a></li>
+            </ul>
+            <p>Pour suivre quelques applications, utilisez les requêtes ciblées de <a href="/developpeurs">l’API publique</a>. La limite est de 20 exports complets par heure.</p>
+        </section>
+        <section>
+            <h2>Interpréter une note</h2>
+            <p>Dans chaque entrée de <code>data</code>, utilisez <code>id</code> pour identifier l’application et <code>grade</code> pour sa note publiée. Le champ <code>assessmentDetail</code> contient le détail lorsqu’il est disponible.</p>
+            <ul>
+                <li>Si <code>provisional</code> vaut <code>true</code>, précisez que la note est provisoire. Un <code>score</code> nul au sens JSON (<code>null</code>) signifie que le score est indisponible.</li>
+                <li>Utilisez <code>assessedAt</code> pour dater l’évaluation. <code>meta.generatedAt</code> indique quand le fichier a été produit.</li>
+                <li>Vérifiez les sources marquées <code>toConfirm</code> avant de les citer. Consultez la <a href="/#methode">méthode de notation</a> pour interpréter les critères.</li>
+            </ul>
+        </section>
+        <section>
+            <h2>Réutiliser et citer TrustiScore</h2>
+            <p>La licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a> autorise la redistribution et l’adaptation des données, y compris à des fins commerciales. Créditez TrustiScore, indiquez la licence avec son lien et signalez vos modifications éventuelles. Les contenus tiers restent soumis à leurs propres conditions.</p>
+            <p>Source : TrustiScore (<a href="https://trusti-score.eu">https://trusti-score.eu</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+            <p>Pour citer une évaluation, ouvrez sa <a href="/applications">fiche dans le catalogue</a> et utilisez « Citer cette fiche ». Conservez la date disponible et la mention provisoire le cas échéant.</p>
+        </section>
+    </main>
+    <footer>
+        <nav class="footer-links" aria-label="Informations légales">
+            <a href="/">Accueil</a>
+            <a href="mentions-legales">Mentions légales</a>
+            <a href="confidentialite">Confidentialité</a>
+            <a href="https://github.com/notsogeek87/trusti" target="_blank" rel="noopener noreferrer">Code source</a>
+        </nav>
+    </footer>
+</body>
+</html>

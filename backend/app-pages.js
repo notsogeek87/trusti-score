@@ -21,7 +21,7 @@ const T = {
     fr: {
         home: 'Accueil', list: 'Applications notées', prefix: '',
         titleApp: (n, g) => `${n} – Données et alternatives | TrustiScore ${g}`,
-        pending: 'Note provisoire', details: 'Découvrez les critères de souveraineté numérique, les sources et les alternatives.',
+        cite: 'Citer cette fiche', pending: 'Note provisoire', details: 'Découvrez les critères de souveraineté numérique, les sources et les alternatives.',
         h1App: (n) => `${n}`, sub: (g) => `Souveraineté numérique notée ${g}`,
         score: 'Score', outOf: 'sur 100', assessed: 'Évaluée le', provisional: 'Évaluation provisoire : certains points restent à confirmer.',
         range: (a, b) => `Selon ces points, le score pourrait aller de ${a} à ${b}.`,
@@ -43,7 +43,7 @@ const T = {
     en: {
         home: 'Home', list: 'Rated apps', prefix: 'en/',
         titleApp: (n, g) => `${n} – Data and alternatives | TrustiScore ${g}`,
-        pending: 'Provisional grade', details: 'Explore digital sovereignty criteria, sources and alternatives.',
+        cite: 'Cite this page', pending: 'Provisional grade', details: 'Explore digital sovereignty criteria, sources and alternatives.',
         h1App: (n) => `${n}`, sub: (g) => `Digital sovereignty graded ${g}`,
         score: 'Score', outOf: 'out of 100', assessed: 'Assessed on', provisional: 'Provisional assessment: some points are still to be confirmed.',
         range: (a, b) => `Depending on these points, the score could range from ${a} to ${b}.`,
@@ -65,7 +65,7 @@ const T = {
     de: {
         home: 'Startseite', list: 'Bewertete Apps', prefix: 'de/',
         titleApp: (n, g) => `${n} – Daten und Alternativen | TrustiScore ${g}`,
-        pending: 'Vorläufige Note', details: 'Erfahren Sie mehr über digitale Souveränität, Quellen und Alternativen.',
+        cite: 'Diese Seite zitieren', pending: 'Vorläufige Note', details: 'Erfahren Sie mehr über digitale Souveränität, Quellen und Alternativen.',
         h1App: (n) => `${n}`, sub: (g) => `Digitale Souveränität: Note ${g}`,
         score: 'Punktzahl', outOf: 'von 100', assessed: 'Bewertet am', provisional: 'Vorläufige Bewertung: Einige Punkte sind noch zu bestätigen.',
         range: (a, b) => `Je nach diesen Punkten könnte die Punktzahl zwischen ${a} und ${b} liegen.`,
@@ -87,7 +87,7 @@ const T = {
     es: {
         home: 'Inicio', list: 'Aplicaciones evaluadas', prefix: 'es/',
         titleApp: (n, g) => `${n} – Datos y alternativas | TrustiScore ${g}`,
-        pending: 'Nota provisional', details: 'Consulta los criterios de soberanía digital, las fuentes y las alternativas.',
+        cite: 'Citar esta ficha', pending: 'Nota provisional', details: 'Consulta los criterios de soberanía digital, las fuentes y las alternativas.',
         h1App: (n) => `${n}`, sub: (g) => `Soberanía digital con nota ${g}`,
         score: 'Puntuación', outOf: 'sobre 100', assessed: 'Evaluada el', provisional: 'Evaluación provisional: algunos puntos están por confirmar.',
         range: (a, b) => `Según estos puntos, la puntuación podría ir de ${a} a ${b}.`,
@@ -109,7 +109,7 @@ const T = {
     it: {
         home: 'Home', list: 'App valutate', prefix: 'it/',
         titleApp: (n, g) => `${n} – Dati e alternative | TrustiScore ${g}`,
-        pending: 'Voto provvisorio', details: 'Scopri i criteri di sovranità digitale, le fonti e le alternative.',
+        cite: 'Cita questa scheda', pending: 'Voto provvisorio', details: 'Scopri i criteri di sovranità digitale, le fonti e le alternative.',
         h1App: (n) => `${n}`, sub: (g) => `Sovranità digitale: voto ${g}`,
         score: 'Punteggio', outOf: 'su 100', assessed: 'Valutata il', provisional: 'Valutazione provvisoria: alcuni punti restano da confermare.',
         range: (a, b) => `A seconda di questi punti, il punteggio potrebbe andare da ${a} a ${b}.`,
@@ -131,7 +131,7 @@ const T = {
     nl: {
         home: 'Home', list: 'Beoordeelde apps', prefix: 'nl/',
         titleApp: (n, g) => `${n} – Gegevens en alternatieven | TrustiScore ${g}`,
-        pending: 'Voorlopige score', details: 'Bekijk de criteria voor digitale soevereiniteit, bronnen en alternatieven.',
+        cite: 'Deze pagina citeren', pending: 'Voorlopige score', details: 'Bekijk de criteria voor digitale soevereiniteit, bronnen en alternatieven.',
         h1App: (n) => `${n}`, sub: (g) => `Digitale soevereiniteit: score ${g}`,
         score: 'Score', outOf: 'op 100', assessed: 'Beoordeeld op', provisional: 'Voorlopige beoordeling: sommige punten moeten nog bevestigd worden.',
         range: (a, b) => `Afhankelijk van deze punten kan de score tussen ${a} en ${b} liggen.`,
@@ -153,7 +153,7 @@ const T = {
     pl: {
         home: 'Strona główna', list: 'Ocenione aplikacje', prefix: 'pl/',
         titleApp: (n, g) => `${n} – Dane i alternatywy | TrustiScore ${g}`,
-        pending: 'Ocena wstępna', details: 'Poznaj kryteria suwerenności cyfrowej, źródła i alternatywy.',
+        cite: 'Cytowanie tej strony', pending: 'Ocena wstępna', details: 'Poznaj kryteria suwerenności cyfrowej, źródła i alternatywy.',
         h1App: (n) => `${n}`, sub: (g) => `Suwerenność cyfrowa: ocena ${g}`,
         score: 'Wynik', outOf: 'na 100', assessed: 'Oceniono', provisional: 'Ocena tymczasowa: niektóre punkty wymagają jeszcze potwierdzenia.',
         range: (a, b) => `Zależnie od tych punktów wynik mógłby wynieść od ${a} do ${b}.`,
@@ -175,7 +175,7 @@ const T = {
     pt: {
         home: 'Início', list: 'Aplicações avaliadas', prefix: 'pt/',
         titleApp: (n, g) => `${n} – Dados e alternativas | TrustiScore ${g}`,
-        pending: 'Nota provisória', details: 'Consulte os critérios de soberania digital, as fontes e as alternativas.',
+        cite: 'Citar esta página', pending: 'Nota provisória', details: 'Consulte os critérios de soberania digital, as fontes e as alternativas.',
         h1App: (n) => `${n}`, sub: (g) => `Soberania digital com nota ${g}`,
         score: 'Pontuação', outOf: 'em 100', assessed: 'Avaliada a', provisional: 'Avaliação provisória: alguns pontos ainda estão por confirmar.',
         range: (a, b) => `Consoante estes pontos, a pontuação poderia ir de ${a} a ${b}.`,
@@ -528,6 +528,13 @@ function renderApp(s, id, lang, altIds, labels, robots) {
     const fact = location ? `${L[location.key].name} ${location.points}/4.`
         : a.developer ? `${t.developer} · ${clip(a.developer, 32)}.` : '';
     const description = [intro, fact, t.details].filter(Boolean).join(' ');
+    const assessed = d.assessedAt || a.assessment?.assessedAt;
+    const overview = [
+        shortName + ' — ' + t.sub(rating),
+        status === t.pending && t.pending,
+        a.developer && t.developer + ' · ' + decode(a.developer),
+        location && L[location.key].name + ' ' + location.points + '/4',
+    ].filter(Boolean).join(' · ');
     const snippet = description.length <= 160 ? description : clip(`${intro} ${t.details}`, 160);
 
     const stores = [['playStore', 'Google Play'], ['appStore', 'App Store'], ['fDroid', 'F-Droid'], ['github', 'GitHub']]
@@ -569,7 +576,7 @@ function renderApp(s, id, lang, altIds, labels, robots) {
 
     const header = `        <p class="crumbs"><a href="${abs(lang)}">${t.home}</a> › <a href="${abs(lang, 'applications')}">${t.list}</a></p>
         <div class="app-head">${icon(a)}<h1>${esc(t.h1App(shortName))}</h1></div>
-        <p>${esc(t.sub(a.grade))}</p>
+        <p>${esc(overview)}</p>
         <div class="actions cta-top" id="ctaTop"><a class="btn btn-primary" href="${openHref}" target="_blank" rel="noopener">${t.openTrusti}</a><a class="btn btn-ghost" href="${playHref}" target="_blank" rel="noopener">${t.installTrusti}</a></div>`;
 
     const sticky = `
@@ -607,6 +614,11 @@ ${crits}
                     ${alts && ['C', 'D', 'E'].includes(a.grade) ? action('migration', migrate) : ''}
                 </div>` : ''}
                 ${guide ? `<p>Guide pratique · <a href="/articles/${guide[0]}">${guide[1]}</a></p>` : ''}
+                <details class="citation">
+                    <summary>${t.cite}</summary>
+                    <p>TrustiScore — <a href="${pageUrl(lang, pathRel)}">${esc(name)}</a> · ${esc(status)} ${esc(rating)}${assessed ? ' · ' + t.assessed + ' ' + fmtDate(assessed, lang) : ''}</p>
+                    <p>${pageUrl(lang, pathRel)} · <a href="/donnees-ouvertes" hreflang="fr">CC BY 4.0 (FR)</a></p>
+                </details>
                 <p class="fine">${t.attribution} <a href="${abs(lang, 'developpeurs')}">${t.api}</a></p>
             </div>
         </section>${sticky}`;
@@ -632,6 +644,7 @@ ${crits}
             },
             {
                 '@type': 'WebPage', url: pageUrl(lang, pathRel), inLanguage: lang,
+                isBasedOn: { '@id': SITE + '/donnees-ouvertes#dataset' },
                 name: t.titleApp(shortName, a.grade), description: snippet,
                 isPartOf: { '@id': SITE + '/#website' },
                 mainEntity: { '@id': pageUrl(lang, pathRel) + '#app' },

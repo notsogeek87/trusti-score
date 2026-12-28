@@ -81,6 +81,9 @@ try {
             descriptions.add(desc);
             const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'];
             const page = graph.find(o => o['@type'] === 'WebPage');
+            assert.equal(page.isBasedOn['@id'], 'https://trusti-score.eu/donnees-ouvertes#dataset');
+            const citation = html.match(/<details class="citation">([\s\S]*?)<\/details>/)[1];
+            assert(citation.includes(page.url) && !/undefined|null\/100/.test(citation));
             assert.equal(page.mainEntity['@id'], graph[0]['@id']);
             assert.equal(page.url, 'https://trusti-score.eu' + path);
         }
