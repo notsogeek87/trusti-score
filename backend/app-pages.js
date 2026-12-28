@@ -497,17 +497,27 @@ ${main}
 const badge = (g, cls = '') => `<span class="grade ${cls} badge-${g.toLowerCase()}">${g}</span>`;
 const icon = (a, size = 64, cls = 'app-icon') => (safeUrl(a.icon) ? `<img class="${cls}" src="${esc(a.icon)}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '');
 
+const reading = new Map([
+    ...['gmail', 'proton-mail', 'infomaniak-mail', 'mailo'].map(slug =>
+        [slug, ['quitter-gmail-sans-perdre-ses-mails', 'Comment quitter Gmail sans perdre ses mails ?']]),
+    ...['google-drive', 'infomaniak-kdrive', 'nextcloud', 'proton-drive'].map(slug =>
+        [slug, ['sauvegarder-google-drive', 'Comment sauvegarder Google Drive avant de changer de cloud ?']]),
+    ...['keepassxc', 'keepassdx', 'bitwarden-password-manager', 'proton-pass', 'lastpass', 'dashlane'].map(slug =>
+        [slug, ['gestionnaires-mots-de-passe', 'Pourquoi utiliser un gestionnaire de mots de passe ?']]),
+]);
+
 function renderApp(s, id, lang, altIds, labels, robots) {
     const t = T[lang];
     const a = s.apps[lang].get(id) || s.apps.fr.get(id);
     const fr = s.apps.fr.get(id);
     const slug = s.slugs.byId.get(id);
+    const guide = lang === 'fr' && reading.get(slug);
     const d = a.assessmentDetail || {};
     const score = d.score ?? a.assessment?.score;
     const name = decode(fr.name);
     const shortName = decode(String(fr.name).split(/\s[-–—|]\s|:/)[0]).trim() || name;
     const summary = decode(d.summary || '');
-    const description = clip(summary || t.descFallback(shortName, a.grade, score), 158);
+    const description = clip(summary || (Number.isFinite(score) ? t.descFallback(shortName, a.grade, score) : t.titleApp(shortName, a.grade)), 158);
     const pathRel = `applications/${slug}`;
     const L = labels[lang] || {};
 
@@ -587,6 +597,7 @@ ${crits}
                     ${action('alternatives', seeAlternatives)}
                     ${alts && ['C', 'D', 'E'].includes(a.grade) ? action('migration', migrate) : ''}
                 </div>` : ''}
+                ${guide ? `<p>Guide pratique · <a href="/articles/${guide[0]}">${guide[1]}</a></p>` : ''}
                 <p class="fine">${t.attribution} <a href="${abs(lang, 'developpeurs')}">${t.api}</a></p>
             </div>
         </section>${sticky}`;
@@ -599,13 +610,13 @@ ${crits}
                 ...(a.developer ? { author: { '@type': 'Organization', name: decode(a.developer) } } : {}),
                 ...(safeUrl(a.icon) ? { image: a.icon } : {}),
                 ...(a.links?.playStore || a.links?.appStore ? { operatingSystem: [a.links?.playStore && 'Android', a.links?.appStore && 'iOS'].filter(Boolean).join(', ') } : {}),
-                review: {
+                review: Number.isFinite(score) ? {
                     '@type': 'Review',
                     author: { '@type': 'Organization', name: 'TrustiScore', url: `${SITE}/` },
                     ...(d.assessedAt ? { datePublished: d.assessedAt } : {}),
                     reviewBody: summary || undefined,
                     reviewRating: { '@type': 'Rating', ratingValue: score, bestRating: 100, worstRating: 0 },
-                },
+                } : undefined,
             },
             {
                 '@type': 'BreadcrumbList', itemListElement: [
@@ -673,6 +684,11 @@ ${apps.map((a) => entry(`applications/${s.slugs.byId.get(String(a.id))}`, day(la
 }
 
 // ---------------------------------------------------------------- routes
+function redirectCanonical(req, res, target) {
+    const query = req.originalUrl.indexOf('?');
+    return res.redirect(301, target + (query < 0 ? '' : req.originalUrl.slice(query)));
+}
+
 /**
  * Monte les routes des fiches. L'indexation suit celle de la page d'accueil :
  * tant que index.html est en noindex, les fiches le sont aussi.
@@ -709,9 +725,29 @@ export function mountAppPages(app, publicDir) {
     data().catch(() => {});
     setInterval(() => { poll(); }, POLL_EVERY).unref();
 
+    // Seules les pages publiques du sitemap ont des alias HTML à normaliser.
+    const sitemap = path.join(publicDir, 'sitemap.xml');
+    if (fs.existsSync(sitemap)) {
+        const aliases = new Map();
+        const xml = fs.readFileSync(sitemap, 'utf8');
+        for (const [, url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+            const { pathname: target, origin } = new URL(url);
+            if (origin !== SITE || target.startsWith('//')) continue;
+            const base = target.endsWith('/') ? target + 'index' : target;
+            aliases.set(base + '.html', target);
+            if (target.endsWith('/')) aliases.set(base, target);
+            else aliases.set(target + '/', target);
+        }
+        for (const alias of ['/articles/index', '/articles/index.html']) aliases.set(alias, '/articles');
+        app.get([...aliases.keys()], (req, res, next) => {
+            const target = aliases.get(req.path);
+            return target ? redirectCanonical(req, res, target) : next();
+        });
+    }
+
     for (const lang of LANGS) {
         const prefix = lang === 'fr' ? '' : `/${lang}`;
-        app.get(`${prefix}/applications/`, (req, res, next) => (req.path.endsWith('/') ? res.redirect(301, `${prefix}/applications`) : next()));
+        app.get(`${prefix}/applications/`, (req, res, next) => (req.path.endsWith('/') ? redirectCanonical(req, res, `${prefix}/applications`) : next()));
         app.get(`${prefix}/applications`, async (req, res, next) => {
             try { const s = await data(); if (!s) return unavailable(res, lang); send(res, renderList(s, lang, ROBOTS)); } catch (e) { next(e); }
         });
@@ -724,9 +760,11 @@ export function mountAppPages(app, publicDir) {
                 if (!id) {
                     // Ancien lien par identifiant ou adresse en majuscules : redirection vers l'adresse canonique.
                     const slug = s.slugs.byId.get(raw) || (s.slugs.bySlug.has(raw.toLowerCase()) ? raw.toLowerCase() : null);
-                    if (slug) return res.redirect(301, `${prefix}/applications/${slug}`);
+                    if (slug) return redirectCanonical(req, res, `${prefix}/applications/${slug}`);
                     return next();   // → page 404
                 }
+                const canonical = `${prefix}/applications/${s.slugs.byId.get(id)}`;
+                if (req.path !== canonical) return redirectCanonical(req, res, canonical);
                 const alt = await alternatives(s, id, lang);
                 send(res, renderApp(s, id, lang, alt, labels, ROBOTS));
             } catch (e) { next(e); }

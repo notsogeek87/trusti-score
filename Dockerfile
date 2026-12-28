@@ -35,6 +35,8 @@ COPY pt ./public/pt
 COPY articles ./public/articles
 COPY scripts/article-share.mjs ./scripts/article-share.mjs
 RUN node scripts/article-share.mjs public/articles
+COPY scripts/canonical-links.mjs ./scripts/canonical-links.mjs
+RUN node scripts/canonical-links.mjs public
 COPY assets ./public/assets
 # Mention « Hébergé en France par Hyperfluid » (script + logo récupéré par le workflow)
 COPY deploy/hyperfluid/hosting.js ./public/assets/hosting.js

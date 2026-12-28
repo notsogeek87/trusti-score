@@ -36,6 +36,16 @@ try {
     assert(offline.includes('view=alternatives') && !offline.includes('view=migration'));
     const empty = await profile(catalog.data.find(a => a !== source && a !== target));
     assert(!empty.includes('view=alternatives') && !empty.includes('view=migration'));
+    for (const [alias, target] of [
+        ['/index.html','/'], ['/de/index.html','/de/'], ['/articles/', '/articles'],
+        ['/articles/index.html','/articles'], ['/simulateur.html','/simulateur'],
+        ['/articles/sauvegarder-google-drive.html','/articles/sauvegarder-google-drive'],
+        ['/applications/gmail/', '/applications/gmail'], ['/en/applications/GMAIL', '/en/applications/gmail'],
+    ]) {
+        const response = await get(alias + '?src=site&lang=fr');
+        assert.equal(response.status, 301, alias);
+        assert.equal(response.headers.get('location'), target + '?src=site&lang=fr');
+    }
     const xml = await (await get('/sitemap-applications.xml')).text();
     const urls = new Set([...xml.matchAll(/<loc>https:\/\/trusti-score.eu([^<]+)<\/loc>/g)].map(m => m[1]));
     assert.equal(urls.size, (byId.size + 1) * 8);
@@ -47,6 +57,8 @@ try {
         assert.equal(response.status, 200, path);
         const html = await response.text();
         assert(html.includes('rel="canonical" href="https://trusti-score.eu' + path + '"'), path);
+        if (path === '/applications/gmail') assert(html.includes('href="/articles/quitter-gmail-sans-perdre-ses-mails"'));
+        if (path === '/applications/google-drive') assert(html.includes('href="/articles/sauvegarder-google-drive"'));
         for (const [,link] of html.matchAll(/href="(\/(?:[a-z]{2}\/)?(?:applications|categories|alternatives|comparatifs|migrations)[^"]*)"/g)) assert(urls.has(link), link);
     }
     let redirects = 0;
@@ -64,6 +76,7 @@ try {
     for (const file of readdirSync('articles').filter(f => f.endsWith('.html'))) {
         const html = readFileSync('articles/' + file, 'utf8');
         assert(!html.includes('app.trusti-score.eu/?app='));
+        for (const [,slug] of html.matchAll(/href="\/applications\/([^"#?]+)"/g)) assert(bySlug.has(slug), slug);
         for (const [,slug,id] of html.matchAll(/href="\/applications\/([^"]+)" data-app="([^"]+)"/g)) assert.equal(byId.get(id), slug);
     }
     assert.equal((await get('/alternatives/inconnue')).status, 404);
