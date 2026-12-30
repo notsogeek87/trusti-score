@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PANAME : une librairie open source pour vérifier si une IA mémorise vos données | TrustiScore</title>
+<meta name="description" content="La CNIL, Inria, le PEReN et l’ANSSI publient PANAME, un outil destiné à évaluer les risques de mémorisation et d’extraction de données personnelles par les modèles d’intelligence artificielle.">
+<link rel="canonical" href="https://trusti-score.eu/articles/paname-confidentialite-modeles-ia">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PANAME : une librairie open source pour vérifier si une IA mémorise vos données">
+<meta property="og:description" content="La CNIL, Inria, le PEReN et l’ANSSI publient PANAME, un outil destiné à évaluer les risques de mémorisation et d’extraction de données personnelles par les modèles d’intelligence artificielle.">
+<meta property="og:url" content="https://trusti-score.eu/articles/paname-confidentialite-modeles-ia">
+<meta property="og:image" content="https://trusti-score.eu/assets/og-image.png">
+<link rel="icon" href="/assets/logo.png">
+<link rel="stylesheet" href="/assets/articles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"PANAME : une librairie open source pour vérifier si une IA mémorise vos données","description":"La CNIL, Inria, le PEReN et l’ANSSI publient PANAME, un outil destiné à évaluer les risques de mémorisation et d’extraction de données personnelles par les modèles d’intelligence artificielle.","datePublished":"2026-12-30","inLanguage":"fr","author":{"@type":"Organization","name":"TrustiScore","url":"https://trusti-score.eu/"},"publisher":{"@type":"Organization","name":"TrustiScore","url":"https://trusti-score.eu/"},"mainEntityOfPage":"https://trusti-score.eu/articles/paname-confidentialite-modeles-ia","image":"https://trusti-score.eu/assets/og-image.png"}</script>
+</head>
+<body>
+<header>
+<a class="brand" href="/"><img src="/assets/logo.png" width="40" height="40" alt="">TrustiScore</a>
+<a href="https://app.trusti-score.eu/">Ouvrir Trusti ↗</a>
+</header>
+<main>
+<a class="crumb" href="/articles">← Actualités &amp; Guides</a>
+<article>
+<section class="lead">
+<p class="kicker">Intelligence artificielle · Données personnelles · <time datetime="2026-12-30">30 décembre 2026</time></p>
+<h1>PANAME : une librairie open source pour vérifier si une IA mémorise vos données</h1>
+<small>Par <a href="/">TrustiScore</a></small>
+<p><strong>La CNIL, Inria, le PEReN et l’ANSSI publient PANAME, un outil destiné à évaluer les risques de mémorisation et d’extraction de données personnelles par les modèles d’intelligence artificielle.</strong></p>
+</section>
+<section>
+<h2>Le problème : une IA peut-elle restituer ses données d’entraînement ?</h2>
+<p>Un modèle d’IA entraîné sur de grands volumes de données peut parfois mémoriser des informations précises au lieu d’en retenir uniquement des tendances générales. Dans certains cas, ces informations peuvent être retrouvées par des requêtes ou des techniques d’extraction.</p>
+<p>Cela peut concerner des données personnelles, des informations confidentielles ou des éléments sensibles présents dans les jeux d’entraînement. Le risque ne concerne donc pas seulement les grands modèles publics : il peut aussi toucher des modèles développés ou utilisés par des entreprises, des administrations et des chercheurs.</p>
+</section>
+<section>
+<h2>Un outil commun pour les chercheurs et les entreprises</h2>
+<p>PANAME signifie Privacy AuditiNg of Ai ModEls. PANAME a été présenté le 7 décembre 2026, date de publication de sa première version (0.1.0). Le projet est disponible publiquement sur GitHub sous licence MIT.</p>
+<p>La librairie standardise plusieurs étapes d’un audit : connexion au modèle, préparation des données de test, exécution de techniques d’extraction, calcul des indicateurs de risque et génération d’un rapport.</p>
+<p>L’outil permet notamment de déterminer si certaines données ont servi à entraîner un modèle et de tester sa capacité à restituer ces données. L’inférence d’attributs, qui vise à déduire certaines informations sensibles, reste une fonctionnalité à venir. Les premières expérimentations ont été menées auprès d’une trentaine d’industriels volontaires.</p>
+</section>
+<section>
+<h2>Ce que cela change concrètement</h2>
+<p>Pour une entreprise, PANAME peut aider à vérifier qu’un modèle ne restitue pas accidentellement des informations issues de ses données d’entraînement.</p>
+<p>Pour un utilisateur, cela renforce l’exigence de transparence : une IA présentée comme « privée » ou « conforme » devrait pouvoir expliquer comment ses risques de mémorisation ont été évalués.</p>
+<p>Mais PANAME n’est ni une certification ni un avis juridique. Un audit négatif ne prouve pas qu’un modèle est définitivement exempt de risque : les techniques d’extraction évoluent et les résultats dépendent du contexte, du modèle et des données testées.</p>
+</section>
+<section>
+<h2>Le regard de TrustiScore</h2>
+<p>Cette publication illustre l’intérêt du logiciel libre dans la protection des données : les méthodes d’évaluation peuvent être examinées, reproduites et améliorées par plusieurs acteurs plutôt que rester enfermées dans les outils propriétaires d’un seul fournisseur.</p>
+<p>Elle ne garantit pas, à elle seule, qu’une IA respecte le RGPD. Elle fournit toutefois une base technique commune pour poser de meilleures questions avant de lui confier des données sensibles.</p>
+</section>
+<section>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.cnil.fr/fr/paname">CNIL — Présentation de PANAME (8 décembre 2026)</a></li>
+<li><a href="https://www.sgdsn.gouv.fr/files/files/Publications/PANAME.pdf">SGDSN — Présentation officielle de PANAME (7 décembre 2026)</a></li>
+<li><a href="https://pypi.org/project/paname/0.1.0/">PANAME — Première version 0.1.0 et documentation du projet</a></li>
+<li><a href="https://arxiv.org/abs/2612.07943">PANAME — Article scientifique des auteurs</a></li>
+<li><a href="https://www.edpb.europa.eu/system/files/documents/2024-12/edpb_opinion_202428_ai-models_en.pdf">Comité européen de la protection des données — Avis 28/2024 sur les modèles d’IA</a></li>
+</ul>
+</section>
+</article>
+</main>
+<footer><a href="/articles">Toutes les actualités et guides</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/mentions-legales">Mentions légales</a></footer>
+</body>
+</html>
